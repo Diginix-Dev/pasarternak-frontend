@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Area & Lapak Kandang — PasarTernak.id</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); }
+    .nav-btn.active {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-right: 3px solid #059669;
+      font-weight: 700;
+    }
+    .species-card input:checked + div {
+      border-color: #059669;
+      background-color: #ecfdf5;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);
+    }
+    .package-card input:checked + div {
+      border-color: #d97706;
+      background-color: #fffbeb;
+    }
+    .package-card-reg input:checked + div {
+      border-color: #059669;
+      background-color: #ecfdf5;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-700 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <div class="min-h-screen flex">
+    <!-- =================================================================== -->
+    <!-- 1. SIDEBAR NAVIGATION (SELLER / MEMBER AREA)                        -->
+    <!-- =================================================================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-lg text-slate-900 tracking-tight">Pasar<span class="text-brand-700">Ternak</span>.id</span>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-brand-700 -mt-1">Member / Lapak Kandang</span>
+            </div>
+          </a>
+          <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Seller Profile Summary Card -->
+        <div class="p-4">
+          <div class="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-800 p-4 text-white shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-emerald-400/20 border border-emerald-400/40 flex items-center justify-center font-display font-extrabold text-lg text-emerald-300 shrink-0">
+                KB
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h2 id="sidebar-farm-name" class="font-display font-bold text-sm truncate">Kandang Berkah Jaya</h2>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400 shrink-0" title="Kandang Terverifikasi"></i>
+                </div>
+                <p id="sidebar-farm-city" class="text-xs text-emerald-200 truncate">📍 Kab. Bekasi, Jawa Barat</p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-brand-700/80 flex items-center justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 font-semibold border border-emerald-400/30">
+                ✓ Kandang Terverifikasi
+              </span>
+              <span class="text-emerald-300 font-medium">Member Pro</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="px-4 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Menu Peternak
+        </div>
+        <nav class="space-y-1 text-sm font-medium text-slate-600">
+          <button onclick="switchTab('overview')" id="tab-btn-overview" class="nav-btn active w-full flex items-center gap-3 px-5 py-3 text-left transition hover:bg-slate-50">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-brand-700"></i>
+            <span>Dashboard & Statistik</span>
+          </button>
+
+          <button onclick="switchTab('upload')" id="tab-btn-upload" class="nav-btn w-full flex items-center justify-between px-5 py-3 text-left transition hover:bg-slate-50">
+            <div class="flex items-center gap-3">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-brand-700"></i>
+              <span>Pasang Iklan Ternak</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-extrabold">Baru</span>
+          </button>
+
+          <button onclick="switchTab('listings')" id="tab-btn-listings" class="nav-btn w-full flex items-center justify-between px-5 py-3 text-left transition hover:bg-slate-50">
+            <div class="flex items-center gap-3">
+              <i data-lucide="list-checks" class="w-4 h-4 text-brand-700"></i>
+              <span>Kelola Iklan Saya</span>
+            </div>
+            <span id="sidebar-total-ads" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">4</span>
+          </button>
+
+          <button onclick="switchTab('profile')" id="tab-btn-profile" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-left transition hover:bg-slate-50">
+            <i data-lucide="settings" class="w-4 h-4 text-brand-700"></i>
+            <span>Profil Kandang & Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Quick Demo Links (Switch between Storefront & Admin) -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/80 space-y-2">
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Navigasi Demo Klien</span>
+        <a href="index.html" class="w-full py-2 px-3 rounded-xl bg-white border border-slate-200 hover:border-brand-600 hover:text-brand-800 text-slate-700 font-semibold text-xs flex items-center justify-between transition shadow-2xs">
+          <span class="flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5 text-brand-600"></i> Etalase Utama</span>
+          <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+        </a>
+        <a href="admin.html" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-between transition shadow-2xs">
+          <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i> Panel Admin</span>
+          <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- 2. MAIN WORKSPACE AREA                                              -->
+    <!-- =================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="header-title" class="font-display font-extrabold text-base sm:text-lg text-slate-900">
+              Dashboard & Statistik Kandang
+            </h1>
+            <p id="header-subtitle" class="hidden sm:block text-xs text-slate-500">
+              Pantau performa iklan ternak dan pesan masuk dari calon pembeli
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Action Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="switchTab('upload')" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Upload Ternak Baru</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: DASHBOARD & STATISTIK                                    -->
+        <!-- =============================================================== -->
+        <section id="view-overview" class="space-y-6">
+          <!-- Welcome Banner -->
+          <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-600 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold mb-2">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Musim Qurban & Aqiqah 2026
+              </span>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold">Selamat Datang, Juragan Kandang Berkah Jaya!</h2>
+              <p class="text-xs sm:text-sm text-emerald-100 mt-1 max-w-xl">
+                Lengkapi data bobot aktual dan surat kesehatan hewan (SKKH) untuk meningkatkan kepercayaan pembeli hingga 3x lipat.
+              </p>
+            </div>
+            <button onclick="switchTab('upload')" class="px-5 py-3 rounded-xl bg-white text-brand-900 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm shadow-md shrink-0 transition cursor-pointer">
+              + Pasang Iklan Sekarang
+            </button>
+          </div>
+
+          <!-- 4 Seller KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Iklan Aktif</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-brand-700 flex items-center justify-center">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900" id="kpi-seller-active">3</div>
+              <p class="text-xs text-slate-500 mt-1">Ekor ternak tayang di etalase</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Dilihat</span>
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">1.842</div>
+              <p class="text-xs text-emerald-600 font-semibold mt-1">+24% dibanding minggu lalu</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Klik WhatsApp Pembeli</span>
+                <div class="w-9 h-9 rounded-xl bg-green-50 text-[#25D366] flex items-center justify-center">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">94</div>
+              <p class="text-xs text-slate-500 mt-1">Calon pembeli menghubungi Anda</p>
+            </div>
+
+            <div onclick="switchTab('listings')" class="bg-white rounded-2xl p-5 border border-amber-300/80 shadow-2xs cursor-pointer hover:border-amber-500 transition">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Menunggu Verifikasi</span>
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900" id="kpi-seller-pending">1</div>
+              <p class="text-xs text-amber-700 font-medium mt-1">Sedang dicek admin & SKKH</p>
+            </div>
+          </div>
+
+          <!-- Recent WhatsApp Leads Activity & Quick Tips -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Recent Leads -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-base text-slate-900">Aktivitas Klik WhatsApp Terbaru</h3>
+                  <p class="text-xs text-slate-500">Calon pembeli yang mengklik tombol chat pada iklan kandang Anda</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Live Log</span>
+              </div>
+              <div class="divide-y divide-slate-100 text-xs">
+                <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-brand-800 font-bold flex items-center justify-center shrink-0">BP</div>
+                    <div>
+                      <p class="font-bold text-slate-900">Bapak Hendra (DKM Masjid Al-Ikhlas)</p>
+                      <p class="text-slate-500">Menanyakan: <span class="font-semibold text-slate-700">Sapi Limousin Cross Jumbo 620kg</span></p>
+                    </div>
+                  </div>
+                  <span class="text-slate-400 shrink-0">12 mnt lalu</span>
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center shrink-0">RA</div>
+                    <div>
+                      <p class="font-bold text-slate-900">Rizky Pratama (Jakarta Timur)</p>
+                      <p class="text-slate-500">Menanyakan: <span class="font-semibold text-slate-700">Paket 2 Ekor Kambing Aqiqah Siap Potong</span></p>
+                    </div>
+                  </div>
+                  <span class="text-slate-400 shrink-0">1 jam lalu</span>
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center shrink-0">HJ</div>
+                    <div>
+                      <p class="font-bold text-slate-900">H. Sulaiman (Bandung)</p>
+                      <p class="text-slate-500">Menanyakan: <span class="font-semibold text-slate-700">Domba Garut Tanduk Mewah 55kg</span></p>
+                    </div>
+                  </div>
+                  <span class="text-slate-400 shrink-0">3 jam lalu</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Seller Optimization Tips -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900 mb-1">Tips Meningkatkan Penjualan</h3>
+                <p class="text-xs text-slate-500 mb-4">Panduan agar ternak Anda lebih cepat dilirik pembeli:</p>
+                <ul class="space-y-3 text-xs">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-700 flex items-center justify-center font-bold shrink-0 mt-0.5">1</span>
+                    <span class="text-slate-600"><strong class="text-slate-900">Cantumkan Bobot Timbang Riil:</strong> Pembeli qurban & jagal sangat memprioritaskan transparansi bobot hidup (kg).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-700 flex items-center justify-center font-bold shrink-0 mt-0.5">2</span>
+                    <span class="text-slate-600"><strong class="text-slate-900">Sertakan Video Singkat:</strong> Rekam postur kaki, tanduk, dan nafsu makan ternak selama 15 detik.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold shrink-0 mt-0.5">3</span>
+                    <span class="text-slate-600"><strong class="text-slate-900">Gunakan Slot Exclusive:</strong> Tampil di baris paling atas halaman depan dengan bingkai emas.</span>
+                  </li>
+                </ul>
+              </div>
+              <button onclick="switchTab('listings')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs transition cursor-pointer">
+                Kelola & Promosikan Iklan Saya →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: INTERACTIVE 3-STEP UPLOAD LIVESTOCK WIZARD               -->
+        <!-- =============================================================== -->
+        <section id="view-upload" class="hidden max-w-4xl mx-auto">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <!-- Wizard Header & Stepper Progress -->
+            <div class="bg-slate-900 text-white px-6 py-5">
+              <h2 class="font-display font-extrabold text-lg sm:text-xl">Pasang Iklan Ternak Baru</h2>
+              <p class="text-xs text-slate-300 mt-0.5">Lengkapi spesifikasi sapi, kambing, atau domba Anda dalam 3 langkah mudah</p>
+
+              <!-- Stepper Bar -->
+              <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-5">
+                <div id="step-indicator-1" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+                  <div class="min-w-0">
+                    <span class="block text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Langkah 1</span>
+                    <span class="block text-xs font-bold text-white truncate">Spesies & Fisik</span>
+                  </div>
+                </div>
+
+                <div id="step-indicator-2" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-70">
+                  <span class="w-7 h-7 rounded-lg bg-white/15 text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+                  <div class="min-w-0">
+                    <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Langkah 2</span>
+                    <span class="block text-xs font-bold text-white truncate">Kesehatan & Logistik</span>
+                  </div>
+                </div>
+
+                <div id="step-indicator-3" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-70">
+                  <span class="w-7 h-7 rounded-lg bg-white/15 text-white font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+                  <div class="min-w-0">
+                    <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">Langkah 3</span>
+                    <span class="block text-xs font-bold text-white truncate">Harga, Foto & Tayang</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wizard Form Container -->
+            <form id="upload-wizard-form" onsubmit="submitLivestockListing(event)" class="p-6 sm:p-8">
+
+              <!-- =========================================================== -->
+              <!-- STEP 1: SPESIES & SPESIFIKASI FISIK                         -->
+              <!-- =========================================================== -->
+              <div id="wizard-step-1" class="space-y-6">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                    1. Pilih Jenis Hewan Ternak *
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <!-- Sapi Card -->
+                    <label class="species-card cursor-pointer">
+                      <input type="radio" name="wiz-species" value="Sapi" checked onchange="handleSpeciesChange('Sapi')" class="sr-only" />
+                      <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 transition flex items-center gap-3.5">
+                        <span class="text-3xl">🐄</span>
+                        <div>
+                          <span class="block font-display font-extrabold text-base text-slate-900">Sapi</span>
+                          <span class="block text-[11px] text-slate-500">Limousin, Simental, Bali, PO</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Kambing Card -->
+                    <label class="species-card cursor-pointer">
+                      <input type="radio" name="wiz-species" value="Kambing" onchange="handleSpeciesChange('Kambing')" class="sr-only" />
+                      <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 transition flex items-center gap-3.5">
+                        <span class="text-3xl">🐐</span>
+                        <div>
+                          <span class="block font-display font-extrabold text-base text-slate-900">Kambing</span>
+                          <span class="block text-[11px] text-slate-500">Etawa, Boer, Jawarandu</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Domba Card -->
+                    <label class="species-card cursor-pointer">
+                      <input type="radio" name="wiz-species" value="Domba" onchange="handleSpeciesChange('Domba')" class="sr-only" />
+                      <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 transition flex items-center gap-3.5">
+                        <span class="text-3xl">🐑</span>
+                        <div>
+                          <span class="block font-display font-extrabold text-base text-slate-900">Domba</span>
+                          <span class="block text-[11px] text-slate-500">Garut, Merino, Texel</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Judul Iklan -->
+                <div>
+                  <label for="wiz-title" class="block text-xs font-bold text-slate-700 mb-1.5">Judul Iklan yang Menarik *</label>
+                  <input type="text" id="wiz-title" required placeholder="Contoh: Sapi Limousin Cross Jumbo 550kg Sehat Terawat Siap Qurban" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium focus:border-brand-600 focus:outline-none" />
+                </div>
+
+                <!-- Ras, Kelamin, Usia Poel -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="wiz-breed" class="block text-xs font-bold text-slate-700 mb-1.5">Ras / Bangsa Ternak *</label>
+                    <select id="wiz-breed" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+                      <!-- Populated dynamically by JS -->
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="wiz-gender" class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Kelamin *</label>
+                    <select id="wiz-gender" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+                      <option value="Jantan">♂ Jantan (Siap Qurban / Pejantan)</option>
+                      <option value="Betina">♀ Betina (Indukan / Aqiqah)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="wiz-poel" class="block text-xs font-bold text-slate-700 mb-1.5">Usia / Gigi Poel *</label>
+                    <select id="wiz-poel" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+                      <option value="Belum Poel (0)">Belum Poel / 0 (&lt; 1 Tahun)</option>
+                      <option value="Poel 1" selected>Poel 1 (± 1 - 1,5 Tahun — Sah Syariat)</option>
+                      <option value="Poel 2">Poel 2 (± 2 - 2,5 Tahun)</option>
+                      <option value="Poel 3+">Poel 3+ (&gt; 3 Tahun — Dewasa Jumbo)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Bobot Hidup, Tinggi Pundak, Tujuan -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="wiz-weight" class="block text-xs font-bold text-slate-700 mb-1.5">Bobot Hidup Aktual (kg) *</label>
+                    <div class="relative">
+                      <input type="number" id="wiz-weight" required min="10" max="1500" oninput="updateLivePricePerKg()" placeholder="480" class="w-full rounded-xl border border-slate-300 pl-4 pr-12 py-3 text-sm font-bold text-slate-900 focus:border-brand-600 focus:outline-none" />
+                      <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">kg</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="wiz-height" class="block text-xs font-bold text-slate-700 mb-1.5">Tinggi Pundak / Gumba (cm)</label>
+                    <div class="relative">
+                      <input type="number" id="wiz-height" min="30" max="200" placeholder="135" class="w-full rounded-xl border border-slate-300 pl-4 pr-12 py-3 text-sm font-bold text-slate-900 focus:border-brand-600 focus:outline-none" />
+                      <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">cm</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="wiz-purpose" class="block text-xs font-bold text-slate-700 mb-1.5">Tujuan Penjualan *</label>
+                    <select id="wiz-purpose" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+                      <option value="Qurban">Qurban (Iduladha)</option>
+                      <option value="Aqiqah">Aqiqah</option>
+                      <option value="Bibit / Breeding">Bibit / Breeding (Indukan)</option>
+                      <option value="Bakalan / Penggemukan">Bakalan / Penggemukan</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Step 1 Next Button -->
+                <div class="pt-4 border-t border-slate-100 flex justify-end">
+                  <button type="button" onclick="goToWizardStep(2)" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+                    <span>Lanjut ke Kesehatan & Logistik</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- =========================================================== -->
+              <!-- STEP 2: KESEHATAN & LOGISTIK KANDANG                        -->
+              <!-- =========================================================== -->
+              <div id="wizard-step-2" class="hidden space-y-6">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                    Jaminan Kesehatan & Fasilitas Kandang
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/60 cursor-pointer transition">
+                      <input type="checkbox" id="wiz-skkh" checked class="mt-1 w-4 h-4 accent-brand-700 rounded" />
+                      <div>
+                        <span class="block font-bold text-sm text-slate-900">Memiliki Surat Keterangan Kesehatan Hewan (SKKH)</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">Dokumen resmi dinas peternakan / dokter hewan berwenang.</span>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/60 cursor-pointer transition">
+                      <input type="checkbox" id="wiz-vaccine" checked class="mt-1 w-4 h-4 accent-brand-700 rounded" />
+                      <div>
+                        <span class="block font-bold text-sm text-slate-900">Sudah Vaksin PMK & LSD Lengkap</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">Ternak dalam kondisi sehat, nafsu makan lahap, & bebas cacat.</span>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/60 cursor-pointer transition">
+                      <input type="checkbox" id="wiz-freecare" checked class="mt-1 w-4 h-4 accent-brand-700 rounded" />
+                      <div>
+                        <span class="block font-bold text-sm text-slate-900">Gratis Titip Rawat s/d Hari H (Qurban/Aqiqah)</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">Pembeli dapat menitipkan ternak di kandang hingga jadwal kirim.</span>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/60 cursor-pointer transition">
+                      <input type="checkbox" id="wiz-shipping" checked class="mt-1 w-4 h-4 accent-brand-700 rounded" />
+                      <div>
+                        <span class="block font-bold text-sm text-slate-900">Siap Kirim Antar Kota (Armada Kandang)</span>
+                        <span class="block text-xs text-slate-500 mt-0.5">Tersedia armada pick-up/truk pengiriman langsung ke lokasi pembeli.</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Deskripsi Lengkap -->
+                <div>
+                  <label for="wiz-desc" class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Lengkap Kondisi Ternak & Pakan Harian *</label>
+                  <textarea id="wiz-desc" rows="4" required placeholder="Jelaskan riwayat pemeliharaan, komposisi pakan (konsentrat/hijauan), karakter hewan, serta ketentuan pengiriman..." class="w-full rounded-xl border border-slate-300 p-4 text-sm focus:border-brand-600 focus:outline-none">Ternak peliharaan kandang sendiri dengan pakan komboran konsentrat tinggi protein & hijauan segar. Postur gagah, kaki kokoh, sehat terawat, dan siap dipantau langsung ke kandang atau via video call.</textarea>
+                </div>
+
+                <!-- Step 2 Navigation Buttons -->
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <button type="button" onclick="goToWizardStep(1)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali</span>
+                  </button>
+                  <button type="button" onclick="goToWizardStep(3)" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+                    <span>Lanjut ke Harga & Media</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- =========================================================== -->
+              <!-- STEP 3: HARGA, MEDIA FOTO/VIDEO & PAKET TAYANG              -->
+              <!-- =========================================================== -->
+              <div id="wizard-step-3" class="hidden space-y-6">
+                <!-- Harga Jual & Auto Price per Kg Calculator -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5">
+                  <div class="md:col-span-7">
+                    <label for="wiz-price" class="block text-xs font-bold text-slate-800 mb-1.5">Harga Jual per Ekor (Rp) *</label>
+                    <div class="relative">
+                      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-slate-500">Rp</span>
+                      <input type="number" id="wiz-price" required min="500000" step="50000" oninput="updateLivePricePerKg()" placeholder="29500000" class="w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 py-3 text-base font-extrabold text-brand-900 focus:border-brand-600 focus:outline-none" />
+                    </div>
+                  </div>
+                  <div class="md:col-span-5 bg-white rounded-xl p-3.5 border border-emerald-200/80">
+                    <span class="block text-[11px] font-semibold text-slate-500">Kalkulasi Otomatis Harga / Kg Hidup:</span>
+                    <span id="live-price-per-kg" class="font-display text-lg font-extrabold text-brand-700">Rp 0 / kg</span>
+                    <span class="block text-[10px] text-slate-400 mt-0.5">Membantu pembeli membandingkan nilai daging</span>
+                  </div>
+                </div>
+
+                <!-- Photo Upload & Preset Sample Selector -->
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="block text-xs font-bold text-slate-700">Foto Utama Ternak *</label>
+                    <span class="text-[11px] text-slate-500">Unggah dari perangkat atau pilih foto sampel untuk demo:</span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <!-- Drag & Drop / File Input Box -->
+                    <label class="sm:col-span-7 border-2 border-dashed border-slate-300 hover:border-brand-600 rounded-2xl p-5 text-center cursor-pointer bg-slate-50 hover:bg-emerald-50/40 transition block">
+                      <input type="file" accept="image/*" onchange="handleLocalPhotoUpload(event)" class="sr-only" />
+                      <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="image-plus" class="w-5 h-5"></i>
+                      </div>
+                      <span class="block text-xs font-bold text-slate-800">Klik untuk Unggah Foto Ternak dari HP / Laptop</span>
+                      <span class="block text-[11px] text-slate-400 mt-0.5">Format JPG, PNG, WebP (Otomatis dikompres)</span>
+                    </label>
+
+                    <!-- Live Image Preview -->
+                    <div class="sm:col-span-5">
+                      <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative">
+                        <img id="wiz-photo-preview" src="https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80" alt="Preview Ternak" class="w-full h-full object-cover" />
+                        <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">Preview Foto Iklan</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Sample Preset Buttons for Fast Client Demo -->
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <span class="text-[11px] font-semibold text-slate-400">Foto Sampel Cepat:</span>
+                    <button type="button" onclick="setSamplePhoto('https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">🐄 Sampel Sapi</button>
+                    <button type="button" onclick="setSamplePhoto('https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">🐐 Sampel Kambing</button>
+                    <button type="button" onclick="setSamplePhoto('https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">🐑 Sampel Domba</button>
+                  </div>
+                </div>
+
+                <!-- Optional Video URL -->
+                <div>
+                  <label for="wiz-video" class="block text-xs font-bold text-slate-700 mb-1.5">Link Video Postur Ternak (YouTube / Google Drive — Opsional)</label>
+                  <input type="url" id="wiz-video" placeholder="https://youtube.com/watch?v=..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-brand-600 focus:outline-none" />
+                </div>
+
+                <!-- Pilihan Paket Tayang (Monetization Option) -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                    Pilih Paket Penayangan Iklan *
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Reguler Free -->
+                    <label class="package-card-reg cursor-pointer">
+                      <input type="radio" name="wiz-package" value="Reguler" checked class="sr-only" />
+                      <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 transition h-full">
+                        <div class="flex items-center justify-between mb-1">
+                          <span class="font-display font-extrabold text-sm text-slate-900">Paket Reguler</span>
+                          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">GRATIS</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Tayang standar selama 30 hari di katalog spesies & pencarian kota.</p>
+                      </div>
+                    </label>
+
+                    <!-- Exclusive Paid -->
+                    <label class="package-card cursor-pointer">
+                      <input type="radio" name="wiz-package" value="Exclusive" class="sr-only" />
+                      <div class="p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 transition h-full relative">
+                        <div class="flex items-center justify-between mb-1">
+                          <span class="font-display font-extrabold text-sm text-amber-900 flex items-center gap-1">
+                            <i data-lucide="crown" class="w-4 h-4 text-amber-500"></i> Exclusive Sorotan
+                          </span>
+                          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Rp 75.000</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Tampil di baris paling atas halaman depan + bingkai emas (4x lebih banyak klik WA).</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Step 3 Submit Controls -->
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <button type="button" onclick="goToWizardStep(2)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali</span>
+                  </button>
+                  <button type="submit" class="px-7 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm shadow-md flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Kirim & Tayangkan Iklan</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: KELOLA IKLAN SAYA (MY LISTINGS MANAGEMENT)               -->
+        <!-- =============================================================== -->
+        <section id="view-listings" class="hidden space-y-5">
+          <!-- Filter & Search Header -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-1.5" id="seller-status-tabs">
+              <button onclick="setSellerStatusFilter('ALL')" data-status="ALL" class="seller-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white transition">
+                Semua Ternak (<span id="stab-all">4</span>)
+              </button>
+              <button onclick="setSellerStatusFilter('Aktif')" data-status="Aktif" class="seller-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                ✅ Aktif (<span id="stab-aktif">2</span>)
+              </button>
+              <button onclick="setSellerStatusFilter('Pending')" data-status="Pending" class="seller-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+                ⏳ Menunggu Verifikasi (<span id="stab-pending">1</span>)
+              </button>
+              <button onclick="setSellerStatusFilter('Sold')" data-status="Sold" class="seller-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                🏷️ Terjual / Sold (<span id="stab-sold">1</span>)
+              </button>
+            </div>
+
+            <div class="relative w-full md:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="seller-search-input" onkeyup="renderSellerListings()" placeholder="Cari nama / ras ternak..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-brand-600 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Seller Listings Cards Grid -->
+          <div id="seller-listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: PROFIL KANDANG & PENGATURAN                              -->
+        <!-- =============================================================== -->
+        <section id="view-profile" class="hidden max-w-3xl space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+              <div>
+                <h2 class="font-display font-extrabold text-lg text-slate-900">Profil Kandang & Identitas Penjual</h2>
+                <p class="text-xs text-slate-500">Informasi ini tampil pada kartu iklan dan menjadi tujuan tombol WhatsApp pembeli</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                ✔ Terverifikasi
+              </span>
+            </div>
+
+            <form onsubmit="saveFarmProfile(event)" class="space-y-4 text-xs sm:text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kandang / Peternakan *</label>
+                  <input type="text" id="prof-farm-name" value="Kandang Berkah Jaya" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold text-slate-900" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik / Pengelola *</label>
+                  <input type="text" id="prof-owner-name" value="H. Ahmad Fauzi" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold text-slate-900" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
+                  <input type="text" id="prof-wa" value="0812-3456-7890" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono font-bold text-slate-900" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kota / Kabupaten Kandang *</label>
+                  <input type="text" id="prof-city" value="Kab. Bekasi, Jawa Barat" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold text-slate-900" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap Kandang (Untuk Kunjungan Pembeli)</label>
+                <textarea rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-800">Jl. Raya Cikarang - Cibarusah Km. 12, Desa Sukadami, Kec. Cikarang Selatan, Kab. Bekasi</textarea>
+              </div>
+
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block font-bold text-xs text-emerald-950">Dokumen Legalitas & Rekomendasi Dinas Peternakan</span>
+                  <span class="block text-[11px] text-emerald-800 mt-0.5">Terdaftar sejak Januari 2025 • Nomor Induk Berusaha (NIB) & SKKH Valid</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-700 font-bold text-[11px] border border-emerald-200 shrink-0">Aktif</span>
+              </div>
+
+              <div class="pt-3 flex justify-end">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+                  Simpan Perubahan Profil
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: UPGRADE TO EXCLUSIVE SLOT                                      -->
+  <!-- ===================================================================== -->
+  <div id="upgrade-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="crown" class="w-5 h-5"></i>
+          <h3 class="font-display font-extrabold text-base">Upgrade ke Slot Exclusive</h3>
+        </div>
+        <button onclick="closeUpgradeModal()" class="w-7 h-7 rounded-full bg-black/10 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <p class="text-slate-600">
+          Promosikan iklan <strong id="upgrade-item-title" class="text-slate-900">Ternak</strong> agar tampil di baris paling atas halaman depan PasarTernak.id dengan bingkai emas.
+        </p>
+        <div class="space-y-2">
+          <label class="flex items-center justify-between p-3 rounded-xl border-2 border-amber-400 bg-amber-50 cursor-pointer">
+            <div>
+              <span class="block font-bold text-slate-900">Paket Sorotan 14 Hari</span>
+              <span class="block text-[11px] text-slate-600">Prioritas Tier 1 + Lencana Bintang Emas</span>
+            </div>
+            <span class="font-display font-extrabold text-amber-900">Rp 75.000</span>
+          </label>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button onclick="closeUpgradeModal()" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100">Batal</button>
+          <button onclick="confirmUpgradeExclusive()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold shadow-sm cursor-pointer">
+            Aktifkan Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. BREED TAXONOMY BY SPECIES
+    const breedsBySpecies = {
+      Sapi: ['Sapi Limousin', 'Sapi Simental', 'Sapi Brahman', 'Sapi PO (Peranakan Ongole)', 'Sapi Bali'],
+      Kambing: ['Kambing Etawa / PE', 'Kambing Boer', 'Kambing Jawa Randu', 'Kambing Kacang'],
+      Domba: ['Domba Garut', 'Domba Merino', 'Domba Texel', 'Domba Ekor Gemuk']
+    };
+
+    // 2. PRE-POPULATED SELLER LISTINGS DATA
+    let myListings = [
+      {
+        id: 'TRN-201',
+        species: 'Sapi',
+        breed: 'Sapi Limousin',
+        title: 'Sapi Limousin Cross Jumbo 620kg Super Sehat Siap Qurban',
+        gender: 'Jantan',
+        poel: 'Poel 2',
+        weight: 620,
+        height: 148,
+        purpose: 'Qurban',
+        price: 38500000,
+        skkh: true,
+        freeCare: true,
+        status: 'Aktif',
+        isExclusive: true,
+        views: 740,
+        waClicks: 42,
+        image: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'TRN-203',
+        species: 'Kambing',
+        breed: 'Kambing Etawa / PE',
+        title: 'Kambing Etawa Jantan Super 48kg Tinggi 88cm Siap Qurban / Pejantan',
+        gender: 'Jantan',
+        poel: 'Poel 1',
+        weight: 48,
+        height: 88,
+        purpose: 'Qurban',
+        price: 4950000,
+        skkh: true,
+        freeCare: true,
+        status: 'Aktif',
+        isExclusive: false,
+        views: 512,
+        waClicks: 28,
+        image: 'https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'TRN-216',
+        species: 'Domba',
+        breed: 'Domba Garut',
+        title: 'Domba Garut Tanduk Mewah 55kg Gagah Terawat Kandang Bekasi',
+        gender: 'Jantan',
+        poel: 'Poel 1',
+        weight: 55,
+        height: 76,
+        purpose: 'Qurban',
+        price: 5600000,
+        skkh: true,
+        freeCare: true,
+        status: 'Pending',
+        isExclusive: false,
+        views: 45,
+        waClicks: 0,
+        image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'TRN-212',
+        species: 'Kambing',
+        breed: 'Kambing Jawa Randu',
+        title: 'Paket 2 Ekor Kambing Aqiqah Jantan Sehat & Gemuk (Siap Potong)',
+        gender: 'Jantan',
+        poel: 'Poel 1',
+        weight: 34,
+        height: 72,
+        purpose: 'Aqiqah',
+        price: 5100000,
+        skkh: true,
+        freeCare: true,
+        status: 'Sold',
+        isExclusive: false,
+        views: 545,
+        waClicks: 24,
+        image: 'https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    let currentStatusFilter = 'ALL';
+    let upgradeTargetId = null;
+
+    // 3. FORMATTERS
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+    }
+
+    function getSpeciesEmoji(sp) {
+      if (sp === 'Sapi') return '🐄';
+      if (sp === 'Kambing') return '🐐';
+      return '🐑';
+    }
+
+    // 4. SIDEBAR & TAB NAVIGATION
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-overlay').classList.toggle('hidden');
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['overview', 'upload', 'listings', 'profile'];
+      const headers = {
+        overview: ['Dashboard & Statistik Kandang', 'Pantau performa iklan ternak dan pesan masuk dari calon pembeli'],
+        upload: ['Pasang Iklan Ternak Baru', 'Unggah data sapi, kambing, atau domba beserta spesifikasi lengkapnya'],
+        listings: ['Kelola Iklan Ternak Saya', 'Perbarui status stok, tandai terjual (Sold), atau promosikan iklan'],
+        profile: ['Profil Kandang & Pengaturan', 'Kelola informasi peternakan, alamat kunjungan, dan nomor WhatsApp']
+      };
+
+      tabs.forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        document.getElementById(`tab-btn-${t}`).classList.remove('active');
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-btn-${tabName}`).classList.add('active');
+
+      document.getElementById('header-title').textContent = headers[tabName][0];
+      document.getElementById('header-subtitle').textContent = headers[tabName][1];
+
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-overlay').classList.add('hidden');
+      }
+    }
+
+    // 5. WIZARD STEPPER & FORM INTERACTIONS
+    function handleSpeciesChange(species) {
+      const breedSelect = document.getElementById('wiz-breed');
+      breedSelect.innerHTML = breedsBySpecies[species]
+        .map(b => `<option value="${b}">${b}</option>`)
+        .join('');
+
+      // Update default sample photo matching species
+      const sampleMap = {
+        Sapi: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80',
+        Kambing: 'https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80',
+        Domba: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80'
+      };
+      document.getElementById('wiz-photo-preview').src = sampleMap[species];
+    }
+
+    function goToWizardStep(stepNumber) {
+      // Basic validation before leaving Step 1
+      if (stepNumber === 2) {
+        const title = document.getElementById('wiz-title').value.trim();
+        const weight = document.getElementById('wiz-weight').value;
+        if (!title || !weight) {
+          showToast('Harap isi Judul Iklan dan Bobot Hidup (kg) terlebih dahulu.', 'info');
+          return;
+        }
+      }
+
+      [1, 2, 3].forEach(step => {
+        document.getElementById(`wizard-step-${step}`).classList.add('hidden');
+        const ind = document.getElementById(`step-indicator-${step}`);
+        if (step === stepNumber) {
+          ind.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50';
+          ind.querySelector('span').className = 'w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0';
+        } else if (step < stepNumber) {
+          ind.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30';
+          ind.querySelector('span').className = 'w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+        } else {
+          ind.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-70';
+          ind.querySelector('span').className = 'w-7 h-7 rounded-lg bg-white/15 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+        }
+      });
+
+      document.getElementById(`wizard-step-${stepNumber}`).classList.remove('hidden');
+      updateLivePricePerKg();
+    }
+
+    function updateLivePricePerKg() {
+      const weight = Number(document.getElementById('wiz-weight').value) || 0;
+      const price = Number(document.getElementById('wiz-price').value) || 0;
+      const display = document.getElementById('live-price-per-kg');
+      if (weight > 0 && price > 0) {
+        const perKg = Math.round(price / weight);
+        display.textContent = `${formatRupiah(perKg)} / kg`;
+      } else {
+        display.textContent = 'Rp 0 / kg';
+      }
+    }
+
+    function handleLocalPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById('wiz-photo-preview').src = e.target.result;
+        showToast('Foto ternak berhasil dimuat ke preview!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setSamplePhoto(url) {
+      document.getElementById('wiz-photo-preview').src = url;
+    }
+
+    function submitLivestockListing(e) {
+      e.preventDefault();
+      const species = document.querySelector('input[name="wiz-species"]:checked').value;
+      const breed = document.getElementById('wiz-breed').value;
+      const title = document.getElementById('wiz-title').value.trim();
+      const gender = document.getElementById('wiz-gender').value;
+      const poel = document.getElementById('wiz-poel').value;
+      const weight = Number(document.getElementById('wiz-weight').value);
+      const height = Number(document.getElementById('wiz-height').value) || 80;
+      const purpose = document.getElementById('wiz-purpose').value;
+      const skkh = document.getElementById('wiz-skkh').checked;
+      const freeCare = document.getElementById('wiz-freecare').checked;
+      const price = Number(document.getElementById('wiz-price').value);
+      const pkg = document.querySelector('input[name="wiz-package"]:checked').value;
+      const image = document.getElementById('wiz-photo-preview').src;
+
+      const newId = 'TRN-' + (200 + myListings.length + 15);
+      const newItem = {
+        id: newId,
+        species,
+        breed,
+        title,
+        gender,
+        poel,
+        weight,
+        height,
+        purpose,
+        price,
+        skkh,
+        freeCare,
+        status: 'Pending',
+        isExclusive: pkg === 'Exclusive',
+        views: 1,
+        waClicks: 0,
+        image
+      };
+
+      myListings.unshift(newItem);
+      updateCounters();
+      renderSellerListings();
+
+      // Reset wizard & switch to My Listings tab
+      document.getElementById('upload-wizard-form').reset();
+      handleSpeciesChange('Sapi');
+      goToWizardStep(1);
+      switchTab('listings');
+      showToast(`Iklan "${title}" berhasil dikirim! Status: Menunggu Verifikasi Admin.`, 'success');
+    }
+
+    // 6. MY LISTINGS MANAGEMENT (KELOLA IKLAN SAYA)
+    function updateCounters() {
+      const all = myListings.length;
+      const aktif = myListings.filter(i => i.status === 'Aktif').length;
+      const pending = myListings.filter(i => i.status === 'Pending').length;
+      const sold = myListings.filter(i => i.status === 'Sold').length;
+
+      document.getElementById('sidebar-total-ads').textContent = all;
+      document.getElementById('kpi-seller-active').textContent = aktif;
+      document.getElementById('kpi-seller-pending').textContent = pending;
+
+      document.getElementById('stab-all').textContent = all;
+      document.getElementById('stab-aktif').textContent = aktif;
+      document.getElementById('stab-pending').textContent = pending;
+      document.getElementById('stab-sold').textContent = sold;
+    }
+
+    function setSellerStatusFilter(status) {
+      currentStatusFilter = status;
+      document.querySelectorAll('.seller-tab').forEach(btn => {
+        if (btn.dataset.status === status) {
+          btn.className = 'seller-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white transition';
+        } else {
+          btn.className = 'seller-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderSellerListings();
+    }
+
+    function renderSellerListings() {
+      const q = (document.getElementById('seller-search-input').value || '').toLowerCase();
+      const filtered = myListings.filter(item => {
+        if (currentStatusFilter !== 'ALL' && item.status !== currentStatusFilter) return false;
+        if (q && !`${item.title} ${item.breed} ${item.species}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('seller-listings-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Belum ada iklan ternak pada kategori status ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const pricePerKg = Math.round(item.price / item.weight);
+        let statusBadge = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">● Aktif Tayang</span>`;
+        if (item.status === 'Pending') {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">⏳ Menunggu Verifikasi Admin</span>`;
+        } else if (item.status === 'Sold') {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">🏷️ Terjual (Sold)</span>`;
+        }
+
+        const borderClass = item.isExclusive
+          ? 'border-2 border-amber-400 shadow-sm'
+          : 'border border-slate-200/90 shadow-2xs';
+
+        return `
+          <div class="bg-white rounded-2xl ${borderClass} overflow-hidden flex flex-col justify-between">
+            <div class="p-4 flex gap-4">
+              <!-- Thumbnail -->
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-slate-100 shrink-0 relative">
+                <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover ${item.status === 'Sold' ? 'grayscale opacity-75' : ''}" />
+                <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-bold">
+                  ${getSpeciesEmoji(item.species)} ${item.species}
+                </span>
+              </div>
+
+              <!-- Info -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                  ${statusBadge}
+                  ${item.isExclusive ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">★ EXCLUSIVE</span>` : ''}
+                </div>
+
+                <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 line-clamp-2 leading-snug mb-1.5">
+                  ${item.title}
+                </h3>
+
+                <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-600 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${item.breed}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">⚖️ ${item.weight} kg</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${item.poel}</span>
+                </div>
+
+                <div class="font-display font-extrabold text-base text-brand-700">
+                  ${formatRupiah(item.price)}
+                  <span class="text-[11px] font-normal text-slate-400">(~${formatRupiah(pricePerKg)}/kg)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats & Action Footer -->
+            <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                <span>👁️ ${item.views} Dilihat</span>
+                <span>💬 ${item.waClicks} Klik WA</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                ${item.status !== 'Sold' ? `
+                  <button onclick="markAsSold('${item.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-xs transition cursor-pointer">
+                    Tandai Sold
+                  </button>
+                ` : ''}
+
+                ${!item.isExclusive && item.status !== 'Sold' ? `
+                  <button onclick="openUpgradeModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                    ★ Upgrade Exclusive
+                  </button>
+                ` : ''}
+
+                <button onclick="deleteListing('${item.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Hapus Iklan">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function markAsSold(id) {
+      const idx = myListings.findIndex(x => x.id === id);
+      if (idx !== -1) {
+        myListings[idx].status = 'Sold';
+        myListings[idx].isExclusive = false;
+        updateCounters();
+        renderSellerListings();
+        showToast('Alhamdulillah! Ternak berhasil ditandai sebagai Terjual (Sold).', 'success');
+      }
+    }
+
+    function deleteListing(id) {
+      myListings = myListings.filter(x => x.id !== id);
+      updateCounters();
+      renderSellerListings();
+      showToast('Iklan ternak telah dihapus dari daftar Anda.', 'info');
+    }
+
+    // 7. UPGRADE EXCLUSIVE MODAL
+    function openUpgradeModal(id) {
+      const item = myListings.find(x => x.id === id);
+      if (!item) return;
+      upgradeTargetId = id;
+      document.getElementById('upgrade-item-title').textContent = item.title;
+      document.getElementById('upgrade-modal').classList.remove('hidden');
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgrade-modal').classList.add('hidden');
+      upgradeTargetId = null;
+    }
+
+    function confirmUpgradeExclusive() {
+      if (!upgradeTargetId) return;
+      const idx = myListings.findIndex(x => x.id === upgradeTargetId);
+      if (idx !== -1) {
+        myListings[idx].isExclusive = true;
+        renderSellerListings();
+        showToast('Iklan berhasil di-upgrade ke Slot Exclusive Sorotan Emas!', 'success');
+      }
+      closeUpgradeModal();
+    }
+
+    // 8. PROFILE SAVE
+    function saveFarmProfile(e) {
+      e.preventDefault();
+      const newFarm = document.getElementById('prof-farm-name').value.trim();
+      const newCity = document.getElementById('prof-city').value.trim();
+      document.getElementById('sidebar-farm-name').textContent = newFarm;
+      document.getElementById('sidebar-farm-city').textContent = `📍 ${newCity}`;
+      showToast('Profil Kandang berhasil diperbarui!', 'success');
+    }
+
+    // 9. TOAST NOTIFICATION
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-brand-900 border-emerald-500' : 'bg-slate-900 border-slate-700';
+      const icon = type === 'success' ? '✅' : 'ℹ️';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl text-white text-xs sm:text-sm font-medium shadow-xl border ${bgClass} transition-all duration-300 translate-y-2 opacity-0 max-w-sm`;
+      toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      handleSpeciesChange('Sapi');
+      updateCounters();
+      renderSellerListings();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
