@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PasarTernak.id — Marketplace Jual Beli Sapi, Kambing & Domba Terpercaya</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & Utility Animations */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .card-hover { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-brand-700 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <!-- Top Info Strip (Trust & SEO Indicator) -->
+    <div class="bg-brand-900 text-brand-50 text-xs py-1.5 px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            1.420+ Ternak Siap Kirim dari Kandang Terverifikasi
+          </span>
+          <span class="hidden md:inline text-brand-200">|</span>
+          <span class="hidden md:inline text-brand-100">Gratis Cek SKKH & Bebas PMK</span>
+        </div>
+        <div class="flex items-center gap-4 text-brand-100">
+          <a href="#ekosistem" class="hover:text-white transition">Jasa Angkut</a>
+          <a href="#forum" class="hover:text-white transition">Forum Peternak</a>
+          <button onclick="openLoginModal()" class="hover:text-white underline font-medium">Login Cepat Gmail</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetAllFilters()" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+          <!-- Custom Livestock Emblem SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7c0-2.5 2-4 4-4 .5 1.5 1.5 2.5 4 2.5s3.5-1 4-2.5c2 0 4 1.5 4 4 0 2-1 3.5-2 4.5v4.5a4 4 0 01-4 4h-4a4 4 0 01-4-4v-4.5C5 10.5 4 9 4 7z" />
+            <circle cx="9.5" cy="11.5" r="1" fill="currentColor" />
+            <circle cx="14.5" cy="11.5" r="1" fill="currentColor" />
+            <path stroke-linecap="round" d="M10 16h4" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Pasar<span class="text-brand-700">Ternak</span>.id</span>
+          <span class="block text-[10px] font-medium text-slate-500 -mt-1">Bursa Sapi, Kambing & Domba</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <button onclick="quickSelectSpecies('ALL')" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-800 transition">Beranda</button>
+        <button onclick="quickSelectSpecies('Sapi')" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-800 transition flex items-center gap-1.5">
+          <span>🐄</span> Sapi
+        </button>
+        <button onclick="quickSelectSpecies('Kambing')" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-800 transition flex items-center gap-1.5">
+          <span>🐐</span> Kambing
+        </button>
+        <button onclick="quickSelectSpecies('Domba')" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-800 transition flex items-center gap-1.5">
+          <span>🐑</span> Domba
+        </button>
+        <a href="#ekosistem" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-brand-800 transition">Jasa Angkut & Pakan</a>
+        <a href="#kalkulator-section" class="px-3 py-2 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 transition font-semibold">
+          Kalkulator Qurban/Aqiqah
+        </a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openLoginModal()" class="hidden sm:inline-flex items-center px-3.5 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Masuk
+        </button>
+        <button onclick="openPostAdModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 active:scale-95 rounded-xl shadow-sm shadow-brand-700/20 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Pasang Iklan Gratis</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO & SMART LIVESTOCK FILTER BAR -->
+  <section class="relative bg-gradient-to-b from-brand-900 via-brand-800 to-stone-50 pt-10 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <!-- Hero Text -->
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-700/60 border border-brand-500/40 text-brand-100 text-xs font-semibold mb-4">
+          <span>✅ Terhubung Langsung ke 380+ Peternak & Kandang Rakyat</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-white leading-tight tracking-tight mb-3">
+          Marketplace Jual Beli Sapi, Kambing & Domba Terpercaya Langsung dari Kandang
+        </h1>
+        <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+          Cari ternak qurban, aqiqah, bakalan penggemukan, hingga indukan unggul lengkap dengan data bobot riil, video postur, & surat kesehatan (SKKH).
+        </p>
+      </div>
+
+      <!-- Smart Filter Card (Modern Replacement for Dense Mega-Menu) -->
+      <div class="bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-200/90 p-4 sm:p-6">
+        <!-- Species Selector Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2" id="species-tabs">
+            <button data-species="ALL" onclick="setSpeciesFilter('ALL')" class="species-tab active px-4 py-2 rounded-xl text-sm font-bold bg-brand-700 text-white shadow-xs transition">
+              Semua Ternak <span class="ml-1 text-xs opacity-85" id="count-all">(12)</span>
+            </button>
+            <button data-species="Sapi" onclick="setSpeciesFilter('Sapi')" class="species-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🐄 Sapi <span class="ml-1 text-xs text-slate-500" id="count-sapi">(5)</span>
+            </button>
+            <button data-species="Kambing" onclick="setSpeciesFilter('Kambing')" class="species-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🐐 Kambing <span class="ml-1 text-xs text-slate-500" id="count-kambing">(4)</span>
+            </button>
+            <button data-species="Domba" onclick="setSpeciesFilter('Domba')" class="species-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🐑 Domba <span class="ml-1 text-xs text-slate-500" id="count-domba">(3)</span>
+            </button>
+          </div>
+
+          <div class="text-xs text-slate-500 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Negosiasi langsung via WhatsApp tanpa perantara</span>
+          </div>
+        </div>
+
+        <!-- Multi-Attribute Dropdowns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Ras / Breed -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Jenis / Ras Ternak</label>
+            <select id="filter-breed" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+              <option value="ALL">Semua Ras</option>
+              <optgroup label="Ras Sapi">
+                <option value="Sapi Limousin">Sapi Limousin</option>
+                <option value="Sapi Simental">Sapi Simental</option>
+                <option value="Sapi Bali">Sapi Bali</option>
+                <option value="Sapi PO">Sapi PO (Peranakan Ongole)</option>
+              </optgroup>
+              <optgroup label="Ras Kambing">
+                <option value="Kambing Etawa">Kambing Etawa / PE</option>
+                <option value="Kambing Jawa Randu">Kambing Jawa Randu</option>
+                <option value="Kambing Boer">Kambing Boer</option>
+              </optgroup>
+              <optgroup label="Ras Domba">
+                <option value="Domba Garut">Domba Garut</option>
+                <option value="Domba Merino">Domba Merino</option>
+                <option value="Domba Texel">Domba Texel</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Lokasi Kandang -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Lokasi Kandang</label>
+            <select id="filter-city" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+              <option value="ALL">Semua Kota / Kab.</option>
+              <option value="Bekasi">Bekasi</option>
+              <option value="Bogor">Bogor</option>
+              <option value="Bandung">Bandung</option>
+              <option value="Garut">Garut</option>
+              <option value="Boyolali">Boyolali</option>
+              <option value="Malang">Malang</option>
+              <option value="Surabaya">Surabaya</option>
+              <option value="Lampung">Lampung</option>
+            </select>
+          </div>
+
+          <!-- Tujuan Pembelian -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Tujuan / Kategori</label>
+            <select id="filter-purpose" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+              <option value="ALL">Semua Tujuan</option>
+              <option value="Qurban">Qurban (Siap Syariat)</option>
+              <option value="Aqiqah">Aqiqah</option>
+              <option value="Bakalan / Penggemukan">Bakalan / Penggemukan</option>
+              <option value="Indukan / Breeding">Indukan / Breeding</option>
+            </select>
+          </div>
+
+          <!-- Rentang Bobot -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Rentang Bobot Hidup</label>
+            <select id="filter-weight" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-600 focus:bg-white focus:outline-none">
+              <option value="ALL">Semua Bobot</option>
+              <option value="UNDER_50">&lt; 50 kg (Kambing/Domba)</option>
+              <option value="50_100">50 - 100 kg (Jumbo/Bakalan)</option>
+              <option value="250_400">250 - 400 kg (Sapi Standar)</option>
+              <option value="OVER_400">&gt; 400 kg (Sapi Jumbo)</option>
+            </select>
+          </div>
+
+          <!-- Search Button -->
+          <div class="flex items-end">
+            <button onclick="scrollToListings()" class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span>Tampilkan Ternak</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Taxonomy Tag Pills (SEO & Fast Discovery like AnjingDijual) -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400 mr-1">Pencarian Populer:</span>
+          <button onclick="applyQuickTag('Sapi', 'Sapi Limousin', 'Bekasi', 'ALL', 'ALL')" class="text-xs px-3 py-1 rounded-full bg-stone-100 hover:bg-brand-50 hover:text-brand-800 text-slate-600 font-medium border border-slate-200/70 transition">
+            Sapi Limousin Bekasi
+          </button>
+          <button onclick="applyQuickTag('Domba', 'Domba Garut', 'ALL', 'ALL', 'ALL')" class="text-xs px-3 py-1 rounded-full bg-stone-100 hover:bg-brand-50 hover:text-brand-800 text-slate-600 font-medium border border-slate-200/70 transition">
+            Domba Garut Tanduk
+          </button>
+          <button onclick="applyQuickTag('Kambing', 'Kambing Etawa', 'ALL', 'ALL', 'ALL')" class="text-xs px-3 py-1 rounded-full bg-stone-100 hover:bg-brand-50 hover:text-brand-800 text-slate-600 font-medium border border-slate-200/70 transition">
+            Kambing Etawa Super
+          </button>
+          <button onclick="applyQuickTag('Sapi', 'ALL', 'ALL', 'Qurban', 'OVER_400')" class="text-xs px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold border border-amber-200 transition">
+            🔥 Sapi Qurban &gt;400kg
+          </button>
+          <button onclick="applyQuickTag('Kambing', 'ALL', 'ALL', 'Aqiqah', 'UNDER_50')" class="text-xs px-3 py-1 rounded-full bg-stone-100 hover:bg-brand-50 hover:text-brand-800 text-slate-600 font-medium border border-slate-200/70 transition">
+            Paket Aqiqah Siap Potong
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-16">
+
+    <!-- 3. TIER 1: TERNAK PILIHAN / EXCLUSIVE FEATURED LISTINGS (MONETIZATION SLOT) -->
+    <section aria-labelledby="featured-heading" class="pt-2">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-extrabold tracking-wide uppercase mb-1.5 border border-amber-300/70">
+            <span>⭐ Iklan Sorotan / Exclusive</span>
+          </div>
+          <h2 id="featured-heading" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+            Ternak Pilihan Kandang Terverifikasi
+          </h2>
+        </div>
+        <button onclick="showToast('Slot Iklan Sorotan membantu iklan peternak tampil di posisi teratas halaman utama.', 'info')" class="text-xs font-semibold text-amber-700 hover:text-amber-800 underline self-start sm:self-auto">
+          Ingin iklan Anda tampil di sini?
+        </button>
+      </div>
+
+      <!-- 4-Column Featured Grid -->
+      <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE KALKULATOR QURBAN & AQIQAH WIDGET -->
+    <section id="kalkulator-section" class="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-800 rounded-2xl p-5 sm:p-7 text-white shadow-lg border border-brand-700">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-emerald-200 text-xs font-bold mb-2">
+            🧮 Alat Bantu Pembeli
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold mb-2">
+            Kalkulator Patungan Qurban & Kebutuhan Aqiqah
+          </h2>
+          <p class="text-brand-100 text-sm">
+            Hitung estimasi biaya patungan sapi 7 orang atau temukan paket kambing/domba aqiqah sesuai syariat secara otomatis.
+          </p>
+        </div>
+
+        <!-- Interactive Mode Switcher & Calculator Box -->
+        <div class="bg-white text-slate-800 rounded-xl p-4 sm:p-5 w-full lg:w-[540px] shadow-md">
+          <div class="flex gap-2 mb-4 bg-slate-100 p-1 rounded-lg">
+            <button id="calc-tab-qurban" onclick="switchCalcTab('qurban')" class="flex-1 py-1.5 px-3 rounded-md text-xs sm:text-sm font-bold bg-brand-700 text-white transition">
+              🐄 Patungan Sapi (7 Orang)
+            </button>
+            <button id="calc-tab-aqiqah" onclick="switchCalcTab('aqiqah')" class="flex-1 py-1.5 px-3 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+              🐐 Kebutuhan Aqiqah
+            </button>
+          </div>
+
+          <!-- Qurban Panel -->
+          <div id="calc-panel-qurban" class="space-y-3">
+            <div class="flex items-center justify-between gap-4">
+              <label for="qurban-tier" class="text-xs font-semibold text-slate-600">Pilih Kelas Bobot Sapi:</label>
+              <select id="qurban-tier" onchange="updateQurbanCalc()" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-800">
+                <option value="22500000|280-320 kg|250_400">Tipe Standar (280 - 320 kg) — Rp 22,5 Jt</option>
+                <option value="28000000|350-400 kg|250_400" selected>Tipe Super (350 - 400 kg) — Rp 28,0 Jt</option>
+                <option value="35000000|450-520 kg|OVER_400">Tipe Jumbo (450 - 520 kg) — Rp 35,0 Jt</option>
+              </select>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <span class="block text-[11px] font-semibold text-emerald-700 uppercase">Estimasi Patungan / Orang (1/7)</span>
+                <span id="qurban-per-person" class="font-display text-xl sm:text-2xl font-extrabold text-brand-900">Rp 4.000.000</span>
+              </div>
+              <button onclick="filterFromQurbanCalc()" class="px-3.5 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition cursor-pointer">
+                Lihat Sapi Cocok →
+              </button>
+            </div>
+          </div>
+
+          <!-- Aqiqah Panel (Hidden by default) -->
+          <div id="calc-panel-aqiqah" class="hidden space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="filterAqiqah('Laki-laki')" class="p-3 rounded-xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50 text-left transition group cursor-pointer">
+                <span class="block text-xs font-bold text-brand-700">👦 Anak Laki-Laki</span>
+                <span class="block text-sm font-extrabold text-slate-900 mt-0.5">2 Ekor Kambing / Domba</span>
+                <span class="block text-[11px] text-slate-500 mt-1 group-hover:text-brand-700">Klik untuk cari stok →</span>
+              </button>
+              <button onclick="filterAqiqah('Perempuan')" class="p-3 rounded-xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50 text-left transition group cursor-pointer">
+                <span class="block text-xs font-bold text-brand-700">👧 Anak Perempuan</span>
+                <span class="block text-sm font-extrabold text-slate-900 mt-0.5">1 Ekor Kambing / Domba</span>
+                <span class="block text-[11px] text-slate-500 mt-1 group-hover:text-brand-700">Klik untuk cari stok →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TIER 2: IKLAN TERNAK TERBARU (FRESH LISTINGS GRID WITH LIVE FILTER & SORT) -->
+    <section id="listings-section" aria-labelledby="fresh-heading">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="fresh-heading" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+              Iklan Ternak Terbaru
+            </h2>
+            <span id="matching-count-badge" class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">
+              12 Ekor Tersedia
+            </span>
+          </div>
+          <p id="active-filter-summary" class="text-xs text-slate-500 mt-1">
+            Menampilkan seluruh stok sapi, kambing, dan domba siap kirim.
+          </p>
+        </div>
+
+        <!-- Sort & Reset Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="reset-filter-btn" onclick="resetAllFilters()" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+            ✕ Reset Filter
+          </button>
+
+          <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-xs font-semibold text-slate-500">Urutkan:</span>
+            <select id="sort-select" onchange="applyFilters()" class="text-xs sm:text-sm font-bold text-slate-800 bg-transparent focus:outline-none">
+              <option value="newest">Terbaru Diunggah</option>
+              <option value="price_asc">Harga Terendah</option>
+              <option value="price_desc">Harga Tertinggi</option>
+              <option value="weight_desc">Bobot Terberat (kg)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fresh Listings Grid -->
+      <div id="fresh-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State (Shown when filters match 0 items) -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center max-w-lg mx-auto my-6">
+        <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-2xl">🔍</div>
+        <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Ternak Tidak Ditemukan</h3>
+        <p class="text-sm text-slate-500 mb-4">Belum ada ternak yang sesuai dengan kombinasi filter ras, kota, atau bobot yang Anda pilih.</p>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold hover:bg-brand-800 transition">
+          Tampilkan Semua Ternak
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. TIER 3: EKOSISTEM & JASA PENDUKUNG PETERNAKAN (Inspired by AnjingDijual's Produk & Jasa) -->
+    <section id="ekosistem" class="pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Layanan Terintegrasi</span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+            Ekosistem & Jasa Pendukung Peternakan
+          </h2>
+        </div>
+        <span class="text-xs text-slate-500">Mitra logistik, kesehatan hewan, & nutrisi pakan</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Service 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-brand-400 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-3 border border-amber-200/70">🚛</div>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">Jasa Angkut Ternak</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">Armada pick-up hingga truk engkel khusus muat sapi & domba antar kota Jawa - Sumatera.</p>
+          <button onclick="openServiceWA('Jasa Angkut Ternak')" class="text-xs font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+            Cek Tarif Kirim →
+          </button>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-brand-400 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-3 border border-emerald-200/70">🩺</div>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">Dokter Hewan & SKKH</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">Pemeriksaan antemortem, vaksinasi PMK/LSD, dan penerbitan Surat Keterangan Kesehatan Hewan.</p>
+          <button onclick="openServiceWA('Konsultasi Dokter Hewan & SKKH')" class="text-xs font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+            Hubungi Mantri/Drh →
+          </button>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-brand-400 transition">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-3 border border-blue-200/70">🌾</div>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">Pakan Konsentrat & Silase</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">Suplai konsentrat penggemukan (ADG tinggi), silase tebon jagung, & premix mineral kandang.</p>
+          <button onclick="openServiceWA('Pemesanan Pakan Konsentrat & Silase')" class="text-xs font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+            Pesan Pakan Grosir →
+          </button>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:border-brand-400 transition">
+          <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl mb-3 border border-purple-200/70">🕌</div>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-1">RPH Halal & Titip Rawat</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">Layanan titip rawat ternak hingga hari H Iduladha serta jasa sembelih & cacah daging higienis.</p>
+          <button onclick="openServiceWA('Layanan RPH Halal & Titip Rawat')" class="text-xs font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+            Booking Jadwal RPH →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TIER 4: FORUM DISKUSI PETERNAK & DIREKTORI SEO INTERNAL LINKS -->
+    <section id="forum" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
+      <!-- Left: Forum Tanya Jawab Peternak -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Komunitas & Edukasi</span>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Forum Tanya Jawab Peternak</h2>
+          </div>
+          <button onclick="showToast('Fitur buat topik diskusi baru tersedia setelah login akun peternak.', 'info')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100 transition">
+            + Buat Topik
+          </button>
+        </div>
+
+        <div class="divide-y divide-slate-100">
+          <article class="py-3 first:pt-0">
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 mb-1">
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">Kesehatan Ternak</span>
+              <span>• Oleh <strong>H. Ridwan (Kandang Berkah)</strong> • 32 Balasan</span>
+            </div>
+            <h3 class="font-bold text-sm text-slate-800 hover:text-brand-700 cursor-pointer" onclick="showToast('Membuka utas diskusi: Tips mencegah kembung (bloat) pada kambing...', 'info')">
+              Tips mencegah kembung (bloat) pada kambing & domba saat musim hujan tinggi
+            </h3>
+          </article>
+
+          <article class="py-3">
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 mb-1">
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">Analisa Usaha</span>
+              <span>• Oleh <strong>Budi Santoso (Boyolali)</strong> • 48 Balasan</span>
+            </div>
+            <h3 class="font-bold text-sm text-slate-800 hover:text-brand-700 cursor-pointer" onclick="showToast('Membuka utas diskusi: Hitungan HPP penggemukan sapi bakalan 4 bulan...', 'info')">
+              Hitungan HPP penggemukan sapi bakalan Limousin 4 bulan (Target ADG 1,2 kg/hari)
+            </h3>
+          </article>
+
+          <article class="py-3 last:pb-0">
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 mb-1">
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">Syariat Qurban</span>
+              <span>• Oleh <strong>Admin PasarTernak</strong> • 19 Balasan</span>
+            </div>
+            <h3 class="font-bold text-sm text-slate-800 hover:text-brand-700 cursor-pointer" onclick="showToast('Membuka panduan: Cara mengecek gigi poel sapi dan domba...', 'info')">
+              Panduan praktis mengecek gigi poel sapi (2 tahun) dan domba (1 tahun) untuk syarat sah qurban
+            </h3>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right: Direktori Populer Berdasarkan Kota & Ras (SEO Taxonomy Anchor Box) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Direktori Cepat</span>
+        <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mb-3">Cari Ternak Berdasarkan Wilayah & Ras</h2>
+        <p class="text-xs text-slate-500 mb-4">Klik kategori di bawah untuk menyaring stok ternak langsung di halaman ini:</p>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <span class="font-bold text-slate-700 block mb-1.5">Bursa Sapi Potong & Qurban:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="applyQuickTag('Sapi', 'Sapi Limousin', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Sapi Limousin</button>
+              <button onclick="applyQuickTag('Sapi', 'Sapi Simental', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Sapi Simental</button>
+              <button onclick="applyQuickTag('Sapi', 'Sapi Bali', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Sapi Bali</button>
+              <button onclick="applyQuickTag('Sapi', 'Sapi PO', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Sapi PO</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="font-bold text-slate-700 block mb-1.5">Bursa Kambing & Domba:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="applyQuickTag('Kambing', 'Kambing Etawa', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Kambing Etawa</button>
+              <button onclick="applyQuickTag('Kambing', 'Kambing Jawa Randu', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Kambing Jawa Randu</button>
+              <button onclick="applyQuickTag('Domba', 'Domba Garut', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Domba Garut</button>
+              <button onclick="applyQuickTag('Domba', 'Domba Merino', 'ALL', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Domba Merino</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="font-bold text-slate-700 block mb-1.5">Sentra Peternakan Populer:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="applyQuickTag('ALL', 'ALL', 'Bekasi', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Ternak Bekasi</button>
+              <button onclick="applyQuickTag('ALL', 'ALL', 'Bogor', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Ternak Bogor</button>
+              <button onclick="applyQuickTag('ALL', 'ALL', 'Garut', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Ternak Garut</button>
+              <button onclick="applyQuickTag('ALL', 'ALL', 'Boyolali', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Ternak Boyolali</button>
+              <button onclick="applyQuickTag('ALL', 'ALL', 'Malang', 'ALL', 'ALL')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-700 hover:text-white text-slate-700 transition">Ternak Malang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+        <div class="md:col-span-2">
+          <span class="font-display font-extrabold text-xl text-white">Pasar<span class="text-emerald-400">Ternak</span>.id</span>
+          <p class="text-xs text-slate-400 mt-2 max-w-md leading-relaxed">
+            Platform direktori dan marketplace jual beli hewan ternak (Sapi, Kambing, Domba) yang menghubungkan peternak lokal langsung dengan pembeli qurban, aqiqah, dan mitra penggemukan secara transparan.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Kategori Utama</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="quickSelectSpecies('Sapi')" class="hover:text-white">Jual Sapi Qurban & Bakalan</button></li>
+            <li><button onclick="quickSelectSpecies('Kambing')" class="hover:text-white">Jual Kambing Aqiqah & Perah</button></li>
+            <li><button onclick="quickSelectSpecies('Domba')" class="hover:text-white">Jual Domba Garut & Pedaging</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Bantuan & Kemitraan</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="openPostAdModal()" class="hover:text-white">Cara Pasang Iklan Kandang</button></li>
+            <li><button onclick="showToast('Verifikasi Kandang dilakukan melalui pengecekan identitas & dokumen SKKH.', 'info')" class="hover:text-white">Syarat Kandang Terverifikasi</button></li>
+            <li><button onclick="showToast('Panduan transaksi aman: selalu cek video real-time atau kunjungi kandang.', 'info')" class="hover:text-white">Panduan Transaksi Aman</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <span>© 2026 PasarTernak.id — Prototipe Frontend Marketplace Ternak Indonesia.</span>
+        <span>Dibangun dengan arsitektur direktori modern & mobile-first.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DETAIL TERNAK MODAL (WHEN CLICKING ANY LISTING CARD)         -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto animate-fadeIn">
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 bg-slate-50">
+        <div class="flex items-center gap-2">
+          <span id="modal-species-badge" class="px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase bg-brand-100 text-brand-800">SAPI</span>
+          <span id="modal-id-text" class="text-xs text-slate-400 font-mono">#TRN-101</span>
+        </div>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Image & Trust Badges -->
+        <div class="md:col-span-5 bg-slate-100 relative flex flex-col justify-between">
+          <div id="modal-image-container" class="h-64 md:h-full w-full relative overflow-hidden">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Right Specs & WhatsApp CTA -->
+        <div class="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2" id="modal-badges">
+              <!-- Badges injected by JS -->
+            </div>
+            <h3 id="modal-title" class="font-display text-lg sm:text-xl font-extrabold text-slate-900 leading-snug mb-2">
+              Judul Iklan Ternak
+            </h3>
+            <div class="flex items-baseline gap-2 mb-4">
+              <span id="modal-price" class="font-display text-2xl font-extrabold text-brand-700">Rp 0</span>
+              <span id="modal-price-per-kg" class="text-xs font-medium text-slate-500">(~Rp 0/kg hidup)</span>
+            </div>
+
+            <!-- Structured Livestock Specs Grid -->
+            <div class="grid grid-cols-2 gap-2.5 bg-stone-50 p-3.5 rounded-xl border border-slate-200/80 text-xs mb-4">
+              <div>
+                <span class="text-slate-400 block">Jenis / Ras</span>
+                <span id="modal-breed" class="font-bold text-slate-800">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Bobot Hidup Aktual</span>
+                <span id="modal-weight" class="font-bold text-slate-800">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Jenis Kelamin & Umur</span>
+                <span id="modal-gender-age" class="font-bold text-slate-800">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Tujuan / Kategori</span>
+                <span id="modal-purpose" class="font-bold text-slate-800">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Status Kesehatan</span>
+                <span id="modal-health" class="font-bold text-emerald-700">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Opsi Titip Rawat</span>
+                <span id="modal-care" class="font-bold text-slate-800">-</span>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+              <h4 class="text-xs font-bold uppercase text-slate-400 mb-1">Keterangan Peternak</h4>
+              <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Deskripsi lengkap ternak.
+              </p>
+            </div>
+
+            <!-- Seller Card -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-brand-700 text-white font-bold text-sm flex items-center justify-center" id="modal-seller-avatar">K</div>
+                <div>
+                  <div class="flex items-center gap-1">
+                    <span id="modal-seller-name" class="text-xs font-bold text-slate-900">Nama Kandang</span>
+                    <span class="text-emerald-600 text-xs" title="Kandang Terverifikasi">✔</span>
+                  </div>
+                  <span id="modal-location" class="text-[11px] text-slate-500">Lokasi Kandang</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Respon Cepat</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <a id="modal-wa-btn" href="#" target="_blank" rel="noopener" class="flex-1 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>Tanya Penjual via WhatsApp</span>
+            </a>
+            <button onclick="copyListingLink()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+              Salin Info
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PASANG IKLAN GRATIS (INTERACTIVE SELLER DEMO MODAL)          -->
+  <!-- ===================================================================== -->
+  <div id="post-ad-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-brand-900 text-white">
+        <div>
+          <h3 class="font-display font-extrabold text-lg">Pasang Iklan Ternak Gratis</h3>
+          <p class="text-xs text-brand-200">Simulasi unggah stok ternak — langsung tayang di daftar teratas!</p>
+        </div>
+        <button onclick="closePostAdModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <form id="post-ad-form" onsubmit="handleNewListingSubmit(event)" class="p-6 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Ternak *</label>
+            <select id="new-species" required onchange="updateNewAdBreeds()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50 font-medium">
+              <option value="Sapi">Sapi</option>
+              <option value="Kambing">Kambing</option>
+              <option value="Domba">Domba</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ras / Bangsa Ternak *</label>
+            <select id="new-breed" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50 font-medium">
+              <option value="Sapi Limousin">Sapi Limousin</option>
+              <option value="Sapi Simental">Sapi Simental</option>
+              <option value="Sapi Bali">Sapi Bali</option>
+              <option value="Sapi PO">Sapi PO</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Judul Iklan *</label>
+          <input type="text" id="new-title" required placeholder="Contoh: Sapi Limousin Jantan Jumbo Sehat Siap Qurban" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-brand-600 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bobot Hidup (kg) *</label>
+            <input type="number" id="new-weight" required min="15" max="1500" placeholder="450" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Harga Jual (Rp) *</label>
+            <input type="number" id="new-price" required min="500000" step="50000" placeholder="29500000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kota Kandang *</label>
+            <select id="new-city" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50 font-medium">
+              <option value="Bekasi">Bekasi</option>
+              <option value="Bogor">Bogor</option>
+              <option value="Bandung">Bandung</option>
+              <option value="Garut">Garut</option>
+              <option value="Boyolali">Boyolali</option>
+              <option value="Malang">Malang</option>
+              <option value="Surabaya">Surabaya</option>
+              <option value="Lampung">Lampung</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan / Kategori</label>
+            <select id="new-purpose" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-slate-50 font-medium">
+              <option value="Qurban">Qurban</option>
+              <option value="Aqiqah">Aqiqah</option>
+              <option value="Bakalan / Penggemukan">Bakalan / Penggemukan</option>
+              <option value="Indukan / Breeding">Indukan / Breeding</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kandang / Peternakan *</label>
+            <input type="text" id="new-farm" required placeholder="Contoh: Kandang Berkah Jaya" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:border-brand-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-2.5">
+          <input type="checkbox" id="new-skkh" checked class="w-4 h-4 accent-brand-700 rounded" />
+          <label for="new-skkh" class="text-xs font-semibold text-emerald-900">
+            Ternak sudah divaksin PMK & siap dilengkapi Surat Keterangan Kesehatan Hewan (SKKH)
+          </label>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+          <button type="button" onclick="closePostAdModal()" class="px-4 py-2.5 rounded-xl text-slate-600 font-semibold hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold shadow-sm transition cursor-pointer">
+            Tayangkan Iklan Sekarang
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: QUICK LOGIN MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mx-auto mb-3 text-2xl">🐄</div>
+        <h3 class="font-display text-xl font-extrabold text-slate-900">Masuk ke PasarTernak.id</h3>
+        <p class="text-xs text-slate-500 mt-1">Kelola iklan kandang Anda atau simpan daftar ternak incaran</p>
+      </div>
+      <button onclick="simulateGoogleLogin()" class="w-full py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-brand-600 hover:bg-slate-50 font-bold text-sm text-slate-800 flex items-center justify-center gap-3 transition mb-3 cursor-pointer">
+        <span class="text-lg">G</span>
+        <span>Login Cepat dengan Akun Gmail</span>
+      </button>
+      <p class="text-[11px] text-center text-slate-400">Tanpa perlu menghafal password. Otomatis terhubung ke dashboard peternak.</p>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. REALISTIC INDONESIAN LIVESTOCK DATASET (SAPI, KAMBING, DOMBA)
+    // =========================================================================
+    let livestockData = [
+      {
+        id: 'TRN-201',
+        species: 'Sapi',
+        breed: 'Sapi Limousin',
+        title: 'Sapi Limousin Cross Jumbo Super Sehat Siap Qurban 2026',
+        weight: 495,
+        price: 32500000,
+        gender: 'Jantan',
+        age: 'Poel 2 (±2,5 Thn)',
+        purpose: 'Qurban',
+        city: 'Bekasi',
+        district: 'Cikarang Pusat',
+        farm: 'Berkah Jaya Farm',
+        verified: true,
+        featured: true,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Gratis Titip Rawat s/d H-1 Iduladha',
+        postedAt: '1 jam lalu',
+        timestamp: 100,
+        phone: '6281234567890',
+        image: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80',
+        desc: 'Sapi Limousin Cross postur panjang, kaki kokoh, nafsu makan lahap (komboran ampas tahu + konsentrat). Sudah vaksin PMK dosis lengkap dan siap diterbitkan SKKH resmi dinas.'
+      },
+      {
+        id: 'TRN-202',
+        species: 'Domba',
+        breed: 'Domba Garut',
+        title: 'Domba Garut Jantan Tanduk Mewah Gagah Siap Qurban / Kontes',
+        weight: 58,
+        price: 5850000,
+        gender: 'Jantan',
+        age: 'Poel 1 (±1,5 Thn)',
+        purpose: 'Qurban',
+        city: 'Garut',
+        district: 'Wanaraja',
+        farm: 'Padepokan Domba Priangan',
+        verified: true,
+        featured: true,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Gratis Ongkir Area Jabodetabek & Bandung',
+        postedAt: '2 jam lalu',
+        timestamp: 99,
+        phone: '6281234567891',
+        image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80',
+        desc: 'Domba Garut asli asal Wanaraja, tanduk simetris leang-leang, bulu bersih terawat, bobot timbang hidup 58 kg. Cocok untuk qurban istimewa maupun pejantan kandang.'
+      },
+      {
+        id: 'TRN-203',
+        species: 'Kambing',
+        breed: 'Kambing Etawa',
+        title: 'Kambing Peranakan Etawa (PE) Senduro Super Jumbo Tinggi 92cm',
+        weight: 68,
+        price: 6200000,
+        gender: 'Jantan',
+        age: 'Poel 2 (±2 Thn)',
+        purpose: 'Qurban',
+        city: 'Bogor',
+        district: 'Cijeruk',
+        farm: 'Al-Barokah Livestock Bogor',
+        verified: true,
+        featured: true,
+        isNew: false,
+        skkh: true,
+        freeCare: 'Gratis Titip Rawat & Pakan',
+        postedAt: '4 jam lalu',
+        timestamp: 98,
+        phone: '6281234567892',
+        image: 'https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80',
+        desc: 'Kambing PE ras Senduro telinga panjang melipat rapi, postur tinggi besar, sehat walafiat, bebas penyakit kulit/scabies. Siap antar langsung ke lokasi masjid atau rumah.'
+      },
+      {
+        id: 'TRN-204',
+        species: 'Sapi',
+        breed: 'Sapi Simental',
+        title: 'Sapi Simental Marlboro Daging Padat Grade A Kandang Boyolali',
+        weight: 430,
+        price: 28500000,
+        gender: 'Jantan',
+        age: 'Poel 1 (±2 Thn)',
+        purpose: 'Qurban',
+        city: 'Boyolali',
+        district: 'Ampel',
+        farm: 'Sari Lembu Makmur',
+        verified: true,
+        featured: true,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Bisa Kirim via Truk Ekspedisi Jawa',
+        postedAt: '5 jam lalu',
+        timestamp: 97,
+        phone: '6281234567893',
+        image: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=800&q=80',
+        desc: 'Sapi Simental murni peranakan unggulan Boyolali. Rendemen daging tinggi, tulang halus, sangat cocok untuk panitia qurban DKM atau patungan 7 orang.'
+      },
+      {
+        id: 'TRN-205',
+        species: 'Kambing',
+        breed: 'Kambing Jawa Randu',
+        title: 'Kambing Jawa Randu Jantan Siap Aqiqah (Bisa Sekalian Masak)',
+        weight: 34,
+        price: 2750000,
+        gender: 'Jantan',
+        age: 'Poel 1 (±1,2 Thn)',
+        purpose: 'Aqiqah',
+        city: 'Bekasi',
+        district: 'Tambun Selatan',
+        farm: 'Kandang Aqiqah Amanah',
+        verified: true,
+        featured: false,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Gratis Potong Bersih / Dokumentasi Video',
+        postedAt: '6 jam lalu',
+        timestamp: 96,
+        phone: '6281234567894',
+        image: 'https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=800&q=80',
+        desc: 'Kambing Jawa Randu sehat dan gemuk, memenuhi syarat syariat aqiqah maupun qurban hemat. Pembeli dipersilakan datang langsung ke kandang Tambun untuk memilih.'
+      },
+      {
+        id: 'TRN-206',
+        species: 'Domba',
+        breed: 'Domba Texel',
+        title: 'Domba Texel Pedaging Daging Tebal Asli Wonosobo / Bandung',
+        weight: 46,
+        price: 3900000,
+        gender: 'Jantan',
+        age: 'Poel 1 (±1,3 Thn)',
+        purpose: 'Aqiqah',
+        city: 'Bandung',
+        district: 'Lembang',
+        farm: 'Lembang Agro Farm',
+        verified: true,
+        featured: false,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Gratis Pengiriman Bandung Raya',
+        postedAt: '8 jam lalu',
+        timestamp: 95,
+        phone: '6281234567895',
+        image: 'https://images.unsplash.com/photo-1511117833895-4b473c0b85d6?auto=format&fit=crop&w=800&q=80',
+        desc: 'Domba Texel terkenal dengan perototan punggung dan paha yang sangat tebal serta minim lemak. Sangat ideal untuk kebutuhan aqiqah maupun qurban.'
+      },
+      {
+        id: 'TRN-207',
+        species: 'Sapi',
+        breed: 'Sapi Bali',
+        title: 'Sapi Bali Murni Merah Bata Persentase Karkas Tinggi Ekonomis',
+        weight: 310,
+        price: 21200000,
+        gender: 'Jantan',
+        age: 'Poel 1 (±2 Thn)',
+        purpose: 'Qurban',
+        city: 'Lampung',
+        district: 'Lampung Tengah',
+        farm: 'Tani Ternak Sejahtera',
+        verified: true,
+        featured: false,
+        isNew: false,
+        skkh: true,
+        freeCare: 'Siap Muat Truk ke Pelabuhan Bakauheni',
+        postedAt: '12 jam lalu',
+        timestamp: 94,
+        phone: '6281234567896',
+        image: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80',
+        desc: 'Sapi Bali jantan postur padat berisi, tulang kecil sehingga persentase daging bersih (karkas) mencapai lebih dari 54%. Harga sangat bersahabat.'
+      },
+      {
+        id: 'TRN-208',
+        species: 'Sapi',
+        breed: 'Sapi PO',
+        title: 'Bakalan Sapi PO (Peranakan Ongole) Siap Penggemukan 4 Bulan',
+        weight: 285,
+        price: 18900000,
+        gender: 'Jantan',
+        age: 'Non-Poel (±1,5 Thn)',
+        purpose: 'Bakalan / Penggemukan',
+        city: 'Malang',
+        district: 'Kepanjen',
+        farm: 'Sumber Rejeki Cattle',
+        verified: true,
+        featured: false,
+        isNew: false,
+        skkh: true,
+        freeCare: 'Tersedia Stok 15 Ekor Seragam',
+        postedAt: '1 hari lalu',
+        timestamp: 93,
+        phone: '6281234567897',
+        image: 'https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80',
+        desc: 'Sapi bakalan PO kerangka besar, kulit tipis, daya adaptasi tinggi terhadap pakan lokal. Sangat prospektif untuk program penggemukan menjelang musim qurban.'
+      },
+      {
+        id: 'TRN-209',
+        species: 'Kambing',
+        breed: 'Kambing Boer',
+        title: 'Pejantan Kambing Boer Fullblood / F1 Indukan Breeding Unggul',
+        weight: 74,
+        price: 7500000,
+        gender: 'Jantan',
+        age: 'Poel 2 (±2 Thn)',
+        purpose: 'Indukan / Breeding',
+        city: 'Surabaya',
+        district: 'Benowo',
+        farm: 'Jatim Boer Genetics',
+        verified: true,
+        featured: false,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Sertifikat Recording Kelahiran Kandang',
+        postedAt: '1 hari lalu',
+        timestamp: 92,
+        phone: '6281234567898',
+        image: 'https://images.unsplash.com/photo-1533318087102-b3ad366ed041?auto=format&fit=crop&w=800&q=80',
+        desc: 'Pejantan pemacek Kambing Boer genetik pedaging cepat tumbuh. Sudah terbukti menghasilkan anakan kembar berbobot lahir tinggi di kandang kami.'
+      },
+      {
+        id: 'TRN-210',
+        species: 'Domba',
+        breed: 'Domba Merino',
+        title: 'Indukan Domba Merino Betina Bunting Muda Genetik Unggul',
+        weight: 42,
+        price: 3400000,
+        gender: 'Betina',
+        age: 'Poel 1 (±1,5 Thn)',
+        purpose: 'Indukan / Breeding',
+        city: 'Bandung',
+        district: 'Pangalengan',
+        farm: 'Pangalengan Wool & Farm',
+        verified: false,
+        featured: false,
+        isNew: false,
+        skkh: true,
+        freeCare: 'Garansi Positif Bunting (USG Kandang)',
+        postedAt: '2 hari lalu',
+        timestamp: 91,
+        phone: '6281234567899',
+        image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80',
+        desc: 'Domba Merino betina produktif kondisi bunting 2 bulan dikawinkan dengan pejantan Merino super. Cocok untuk peternak pemula yang ingin cepat panen cempe.'
+      },
+      {
+        id: 'TRN-211',
+        species: 'Sapi',
+        breed: 'Sapi Limousin',
+        title: 'Sapi Limousin Bakalan Super Tulang Besar Prospek Kontes / Jumbo',
+        weight: 365,
+        price: 24800000,
+        gender: 'Jantan',
+        age: 'Non-Poel (±1,6 Thn)',
+        purpose: 'Bakalan / Penggemukan',
+        city: 'Bogor',
+        district: 'Jonggol',
+        farm: 'Jonggol Ranch Mandiri',
+        verified: true,
+        featured: false,
+        isNew: false,
+        skkh: true,
+        freeCare: 'Bisa Timbang Ulang di Kandang',
+        postedAt: '2 hari lalu',
+        timestamp: 90,
+        phone: '6281234567800',
+        image: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80',
+        desc: 'Bakalan Limousin warna merah marun pekat, kepala porem, kaki besar lurus. Siap digemukkan menjadi sapi bobot 600 kg ke atas.'
+      },
+      {
+        id: 'TRN-212',
+        species: 'Kambing',
+        breed: 'Kambing Jawa Randu',
+        title: 'Paket Hemat 2 Ekor Kambing Aqiqah Anak Laki-Laki Sehat & Gemuk',
+        weight: 32,
+        price: 2550000,
+        gender: 'Jantan',
+        age: 'Poel 1 (±1,1 Thn)',
+        purpose: 'Aqiqah',
+        city: 'Bekasi',
+        district: 'Setu',
+        farm: 'Berkah Jaya Farm',
+        verified: true,
+        featured: false,
+        isNew: true,
+        skkh: true,
+        freeCare: 'Harga Tertera Per Ekor (Beli 2 Diskon Ongkir)',
+        postedAt: '3 hari lalu',
+        timestamp: 89,
+        phone: '6281234567890',
+        image: 'https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=800&q=80',
+        desc: 'Kambing jantan siap potong untuk ibadah aqiqah maupun sedekah. Bulu bersih, mata cerah, sehat dan tidak cacat sesuai syariat Islam.'
+      }
+    ];
+
+    // State Management
+    let currentState = {
+      species: 'ALL',
+      breed: 'ALL',
+      city: 'ALL',
+      purpose: 'ALL',
+      weight: 'ALL',
+      sortBy: 'newest'
+    };
+
+    let activeModalItem = null;
+
+    // =========================================================================
+    // 2. FORMATTING HELPERS
+    // =========================================================================
+    function formatRupiah(number) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(number);
+    }
+
+    function getSpeciesEmoji(species) {
+      if (species === 'Sapi') return '🐄';
+      if (species === 'Kambing') return '🐐';
+      if (species === 'Domba') return '🐑';
+      return '🐾';
+    }
+
+    function getFallbackGradient(species) {
+      if (species === 'Sapi') return 'from-amber-800 to-stone-700';
+      if (species === 'Kambing') return 'from-emerald-800 to-teal-700';
+      return 'from-slate-700 to-zinc-600';
+    }
+
+    // =========================================================================
+    // 3. CARD RENDERING ENGINE
+    // =========================================================================
+    function createLivestockCardHTML(item, isFeaturedSlot = false) {
+      const pricePerKg = Math.round(item.price / item.weight);
+      const waText = encodeURIComponent(
+        `Halo ${item.farm}, saya tertarik dengan iklan *${item.title}* (ID: ${item.id}, Bobot: ${item.weight} kg, Harga: ${formatRupiah(item.price)}) di PasarTernak.id. Apakah stoknya masih tersedia?`
+      );
+      const waLink = `https://wa.me/${item.phone}?text=${waText}`;
+
+      const cardBorder = isFeaturedSlot
+        ? 'border-2 border-amber-400/90 shadow-md shadow-amber-900/5'
+        : 'border border-slate-200/90 shadow-xs';
+
+      return `
+        <article class="bg-white rounded-2xl ${cardBorder} overflow-hidden flex flex-col justify-between card-hover group">
+          <div>
+            <!-- Image Container -->
+            <div class="relative aspect-[4/3] bg-gradient-to-br ${getFallbackGradient(item.species)} overflow-hidden cursor-pointer" onclick="openDetailModal('${item.id}')">
+              <img 
+                src="${item.image}" 
+                alt="${item.title}" 
+                loading="lazy"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <!-- Subtle Bottom Gradient Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20"></div>
+
+              <!-- Top Left Badges (Status & Health) -->
+              <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                ${item.isNew ? `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold tracking-wide uppercase shadow-xs">BARU!</span>` : ''}
+                ${item.skkh ? `<span class="px-2 py-0.5 rounded-md bg-emerald-600/95 text-white text-[10px] font-bold tracking-wide shadow-xs">✓ LOLOS SKKH</span>` : ''}
+              </div>
+
+              <!-- Top Right Species Pill -->
+              <div class="absolute top-2.5 right-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-extrabold shadow-xs">
+                  ${getSpeciesEmoji(item.species)} ${item.species}
+                </span>
+              </div>
+
+              <!-- Bottom Image Spec Strip -->
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-white text-xs font-bold">
+                <span class="px-2 py-0.5 rounded bg-black/55 backdrop-blur-xs">⚖️ ${item.weight} kg</span>
+                <span class="px-2 py-0.5 rounded bg-black/55 backdrop-blur-xs">${item.gender === 'Jantan' ? '♂ Jantan' : '♀ Betina'}</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4">
+              <!-- Breed & Purpose Tag -->
+              <div class="flex items-center justify-between gap-1 text-[11px] font-semibold text-brand-700 mb-1">
+                <span>${item.breed}</span>
+                <span class="text-slate-400">•</span>
+                <span class="text-slate-600 truncate">${item.purpose}</span>
+              </div>
+
+              <!-- Listing Title -->
+              <h3 onclick="openDetailModal('${item.id}')" class="font-display font-bold text-sm sm:text-[15px] text-slate-900 leading-snug line-clamp-2 mb-2.5 group-hover:text-brand-700 transition cursor-pointer">
+                ${item.title}
+              </h3>
+
+              <!-- Spec Chips -->
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-slate-700 font-medium">🦷 ${item.age.split(' ')[0]} ${item.age.split(' ')[1] || ''}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-medium truncate max-w-[165px]">${item.freeCare}</span>
+              </div>
+
+              <!-- Price Block -->
+              <div class="mb-3">
+                <div class="font-display text-lg font-extrabold text-brand-800 leading-none">
+                  ${formatRupiah(item.price)}
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">
+                  Estimasi ~${formatRupiah(pricePerKg)} / kg hidup
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer: Location & Direct Actions -->
+          <div class="px-4 pb-4 pt-2.5 border-t border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span class="truncate font-medium text-slate-700">📍 ${item.city} • <span class="text-slate-400 font-normal">${item.postedAt}</span></span>
+              <span class="truncate max-w-[110px] font-semibold text-slate-600" title="${item.farm}">
+                ${item.verified ? '✔ ' : ''}${item.farm}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openDetailModal('${item.id}')" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition cursor-pointer">
+                Lihat Detail
+              </button>
+              <a href="${waLink}" target="_blank" rel="noopener" onclick="trackWhatsAppClick('${item.farm}')" class="py-2 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition">
+                <span>Chat WA</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 4. FILTERING, SORTING & RENDER PIPELINE
+    // =========================================================================
+    function updateSpeciesCounts() {
+      const total = livestockData.length;
+      const sapi = livestockData.filter(i => i.species === 'Sapi').length;
+      const kambing = livestockData.filter(i => i.species === 'Kambing').length;
+      const domba = livestockData.filter(i => i.species === 'Domba').length;
+
+      document.getElementById('count-all').textContent = `(${total})`;
+      document.getElementById('count-sapi').textContent = `(${sapi})`;
+      document.getElementById('count-kambing').textContent = `(${kambing})`;
+      document.getElementById('count-domba').textContent = `(${domba})`;
+    }
+
+    function renderFeaturedSection() {
+      const featuredItems = livestockData.filter(item => item.featured).slice(0, 4);
+      const grid = document.getElementById('featured-grid');
+      grid.innerHTML = featuredItems.map(item => createLivestockCardHTML(item, true)).join('');
+    }
+
+    function applyFilters() {
+      currentState.breed = document.getElementById('filter-breed').value;
+      currentState.city = document.getElementById('filter-city').value;
+      currentState.purpose = document.getElementById('filter-purpose').value;
+      currentState.weight = document.getElementById('filter-weight').value;
+      currentState.sortBy = document.getElementById('sort-select').value;
+
+      let filtered = livestockData.filter(item => {
+        if (currentState.species !== 'ALL' && item.species !== currentState.species) return false;
+        if (currentState.breed !== 'ALL' && item.breed !== currentState.breed) return false;
+        if (currentState.city !== 'ALL' && item.city !== currentState.city) return false;
+        if (currentState.purpose !== 'ALL' && item.purpose !== currentState.purpose) return false;
+
+        if (currentState.weight !== 'ALL') {
+          if (currentState.weight === 'UNDER_50' && item.weight >= 50) return false;
+          if (currentState.weight === '50_100' && (item.weight < 50 || item.weight > 100)) return false;
+          if (currentState.weight === '250_400' && (item.weight < 250 || item.weight > 400)) return false;
+          if (currentState.weight === 'OVER_400' && item.weight <= 400) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      filtered.sort((a, b) => {
+        if (currentState.sortBy === 'price_asc') return a.price - b.price;
+        if (currentState.sortBy === 'price_desc') return b.price - a.price;
+        if (currentState.sortBy === 'weight_desc') return b.weight - a.weight;
+        return b.timestamp - a.timestamp; // newest default
+      });
+
+      // Update UI Counters & Reset Button Visibility
+      const countBadge = document.getElementById('matching-count-badge');
+      countBadge.textContent = `${filtered.length} Ekor Tersedia`;
+
+      const hasActiveFilter =
+        currentState.species !== 'ALL' ||
+        currentState.breed !== 'ALL' ||
+        currentState.city !== 'ALL' ||
+        currentState.purpose !== 'ALL' ||
+        currentState.weight !== 'ALL';
+
+      const resetBtn = document.getElementById('reset-filter-btn');
+      const summaryText = document.getElementById('active-filter-summary');
+
+      if (hasActiveFilter) {
+        resetBtn.classList.remove('hidden');
+        const activeParts = [];
+        if (currentState.species !== 'ALL') activeParts.push(`Jenis: ${currentState.species}`);
+        if (currentState.breed !== 'ALL') activeParts.push(`Ras: ${currentState.breed}`);
+        if (currentState.city !== 'ALL') activeParts.push(`Lokasi: ${currentState.city}`);
+        if (currentState.purpose !== 'ALL') activeParts.push(`Tujuan: ${currentState.purpose}`);
+        if (currentState.weight !== 'ALL') activeParts.push(`Filter Bobot Aktif`);
+        summaryText.textContent = `Filter aktif: ${activeParts.join(' • ')}`;
+      } else {
+        resetBtn.classList.add('hidden');
+        summaryText.textContent = 'Menampilkan seluruh stok sapi, kambing, dan domba siap kirim.';
+      }
+
+      // Render Grid or Empty State
+      const freshGrid = document.getElementById('fresh-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        freshGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        freshGrid.innerHTML = filtered.map(item => createLivestockCardHTML(item, false)).join('');
+      }
+    }
+
+    function setSpeciesFilter(species) {
+      currentState.species = species;
+      document.querySelectorAll('.species-tab').forEach(btn => {
+        if (btn.dataset.species === species) {
+          btn.className = 'species-tab active px-4 py-2 rounded-xl text-sm font-bold bg-brand-700 text-white shadow-xs transition';
+        } else {
+          btn.className = 'species-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      applyFilters();
+    }
+
+    function quickSelectSpecies(species) {
+      resetAllFilters(false);
+      setSpeciesFilter(species);
+      scrollToListings();
+    }
+
+    function applyQuickTag(species, breed, city, purpose, weight) {
+      setSpeciesFilter(species);
+      document.getElementById('filter-breed').value = breed;
+      document.getElementById('filter-city').value = city;
+      document.getElementById('filter-purpose').value = purpose;
+      document.getElementById('filter-weight').value = weight;
+      applyFilters();
+      scrollToListings();
+    }
+
+    function resetAllFilters(shouldRender = true) {
+      currentState = {
+        species: 'ALL',
+        breed: 'ALL',
+        city: 'ALL',
+        purpose: 'ALL',
+        weight: 'ALL',
+        sortBy: 'newest'
+      };
+      document.getElementById('filter-breed').value = 'ALL';
+      document.getElementById('filter-city').value = 'ALL';
+      document.getElementById('filter-purpose').value = 'ALL';
+      document.getElementById('filter-weight').value = 'ALL';
+      document.getElementById('sort-select').value = 'newest';
+      if (shouldRender) {
+        setSpeciesFilter('ALL');
+      }
+    }
+
+    function scrollToListings() {
+      document.getElementById('listings-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 5. KALKULATOR QURBAN & AQIQAH LOGIC
+    // =========================================================================
+    function switchCalcTab(tab) {
+      const tabQurban = document.getElementById('calc-tab-qurban');
+      const tabAqiqah = document.getElementById('calc-tab-aqiqah');
+      const panelQurban = document.getElementById('calc-panel-qurban');
+      const panelAqiqah = document.getElementById('calc-panel-aqiqah');
+
+      if (tab === 'qurban') {
+        tabQurban.className = 'flex-1 py-1.5 px-3 rounded-md text-xs sm:text-sm font-bold bg-brand-700 text-white transition';
+        tabAqiqah.className = 'flex-1 py-1.5 px-3 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        panelQurban.classList.remove('hidden');
+        panelAqiqah.classList.add('hidden');
+      } else {
+        tabAqiqah.className = 'flex-1 py-1.5 px-3 rounded-md text-xs sm:text-sm font-bold bg-brand-700 text-white transition';
+        tabQurban.className = 'flex-1 py-1.5 px-3 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        panelAqiqah.classList.remove('hidden');
+        panelQurban.classList.add('hidden');
+      }
+    }
+
+    function updateQurbanCalc() {
+      const val = document.getElementById('qurban-tier').value;
+      const [priceStr] = val.split('|');
+      const perPerson = Math.round(Number(priceStr) / 7);
+      document.getElementById('qurban-per-person').textContent = formatRupiah(perPerson);
+    }
+
+    function filterFromQurbanCalc() {
+      const val = document.getElementById('qurban-tier').value;
+      const [, , weightCode] = val.split('|');
+      applyQuickTag('Sapi', 'ALL', 'ALL', 'Qurban', weightCode);
+      showToast('Menampilkan sapi qurban yang sesuai dengan kalkulasi patungan Anda.', 'success');
+    }
+
+    function filterAqiqah(childGender) {
+      resetAllFilters(false);
+      setSpeciesFilter('ALL');
+      document.getElementById('filter-purpose').value = 'Aqiqah';
+      applyFilters();
+      scrollToListings();
+      const qty = childGender === 'Laki-laki' ? '2 ekor' : '1 ekor';
+      showToast(`Menampilkan kambing & domba siap aqiqah (Rekomendasi anak ${childGender}: ${qty}).`, 'success');
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE MODALS (DETAIL, POST AD, LOGIN)
+    // =========================================================================
+    function openDetailModal(id) {
+      const item = livestockData.find(x => x.id === id);
+      if (!item) return;
+      activeModalItem = item;
+
+      const pricePerKg = Math.round(item.price / item.weight);
+      document.getElementById('modal-species-badge').textContent = `${getSpeciesEmoji(item.species)} ${item.species}`;
+      document.getElementById('modal-id-text').textContent = `#${item.id}`;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-price').textContent = formatRupiah(item.price);
+      document.getElementById('modal-price-per-kg').textContent = `(~${formatRupiah(pricePerKg)} / kg hidup)`;
+      document.getElementById('modal-breed').textContent = item.breed;
+      document.getElementById('modal-weight').textContent = `${item.weight} kg (Timbang Hidup)`;
+      document.getElementById('modal-gender-age').textContent = `${item.gender} • ${item.age}`;
+      document.getElementById('modal-purpose').textContent = item.purpose;
+      document.getElementById('modal-health').textContent = item.skkh ? 'Sehat, Vaksin PMK & Siap SKKH' : 'Sehat Terawat';
+      document.getElementById('modal-care').textContent = item.freeCare;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('modal-seller-name').textContent = item.farm;
+      document.getElementById('modal-seller-avatar').textContent = item.farm.charAt(0).toUpperCase();
+      document.getElementById('modal-location').textContent = `📍 ${item.district}, ${item.city}`;
+
+      // Badges
+      const badgesHTML = [];
+      if (item.featured) badgesHTML.push(`<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">⭐ Iklan Sorotan</span>`);
+      if (item.isNew) badgesHTML.push(`<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-bold">Baru Diunggah</span>`);
+      if (item.skkh) badgesHTML.push(`<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ Lolos SKKH</span>`);
+      document.getElementById('modal-badges').innerHTML = badgesHTML.join('');
+
+      // Image
+      document.getElementById('modal-image-container').innerHTML = `
+        <div class="w-full h-full bg-gradient-to-br ${getFallbackGradient(item.species)} flex items-center justify-center">
+          <img src="${item.image}" alt="${item.title}" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+        </div>
+      `;
+
+      // WhatsApp Pre-filled URL
+      const waText = encodeURIComponent(
+        `Assalamualaikum / Halo ${item.farm},\nSaya melihat iklan di *PasarTernak.id*:\n• Ternak: ${item.title} (#${item.id})\n• Bobot: ${item.weight} kg\n• Harga: ${formatRupiah(item.price)}\n\nApakah ternak ini masih tersedia dan boleh minta video terbarunya?`
+      );
+      document.getElementById('modal-wa-btn').href = `https://wa.me/${item.phone}?text=${waText}`;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function copyListingLink() {
+      if (!activeModalItem) return;
+      const summary = `${activeModalItem.title} | Bobot ${activeModalItem.weight}kg | ${formatRupiah(activeModalItem.price)} | Lokasi: ${activeModalItem.city} (${activeModalItem.farm}) - PasarTernak.id`;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Ringkasan info ternak berhasil disalin ke clipboard!', 'success');
+    }
+
+    // Post Ad Modal Logic
+    function openPostAdModal() {
+      document.getElementById('post-ad-modal').classList.remove('hidden');
+    }
+
+    function closePostAdModal() {
+      document.getElementById('post-ad-modal').classList.add('hidden');
+    }
+
+    function updateNewAdBreeds() {
+      const sp = document.getElementById('new-species').value;
+      const breedSelect = document.getElementById('new-breed');
+      const optionsBySpecies = {
+        Sapi: ['Sapi Limousin', 'Sapi Simental', 'Sapi Bali', 'Sapi PO'],
+        Kambing: ['Kambing Etawa', 'Kambing Jawa Randu', 'Kambing Boer'],
+        Domba: ['Domba Garut', 'Domba Merino', 'Domba Texel']
+      };
+      breedSelect.innerHTML = optionsBySpecies[sp]
+        .map(b => `<option value="${b}">${b}</option>`)
+        .join('');
+    }
+
+    function handleNewListingSubmit(e) {
+      e.preventDefault();
+      const species = document.getElementById('new-species').value;
+      const breed = document.getElementById('new-breed').value;
+      const title = document.getElementById('new-title').value.trim();
+      const weight = Number(document.getElementById('new-weight').value);
+      const price = Number(document.getElementById('new-price').value);
+      const city = document.getElementById('new-city').value;
+      const purpose = document.getElementById('new-purpose').value;
+      const farm = document.getElementById('new-farm').value.trim();
+      const skkh = document.getElementById('new-skkh').checked;
+
+      const defaultImages = {
+        Sapi: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80',
+        Kambing: 'https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80',
+        Domba: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80'
+      };
+
+      const newId = 'TRN-' + (200 + livestockData.length + 1);
+      const newItem = {
+        id: newId,
+        species,
+        breed,
+        title,
+        weight,
+        price,
+        gender: 'Jantan',
+        age: 'Poel 1 (Siap Syariat)',
+        purpose,
+        city,
+        district: 'Pusat Kandang',
+        farm,
+        verified: true,
+        featured: false,
+        isNew: true,
+        skkh,
+        freeCare: 'Siap Antar / Pantau Kandang',
+        postedAt: 'Baru saja',
+        timestamp: Date.now(),
+        phone: '6281234567890',
+        image: defaultImages[species],
+        desc: `Iklan baru dari ${farm} (${city}). Ternak jenis ${breed} dengan bobot hidup aktual ${weight} kg dalam kondisi sehat, nafsu makan baik, dan siap transaksi langsung.`
+      };
+
+      livestockData.unshift(newItem);
+      updateSpeciesCounts();
+      resetAllFilters(true);
+      closePostAdModal();
+      document.getElementById('post-ad-form').reset();
+      updateNewAdBreeds();
+      scrollToListings();
+      showToast(`Iklan "${title}" berhasil ditayangkan di urutan teratas!`, 'success');
+    }
+
+    // Login Modal
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+    function simulateGoogleLogin() {
+      closeLoginModal();
+      showToast('Berhasil masuk sebagai Peternak Terverifikasi (demo@pasartrnak.id)!', 'success');
+    }
+
+    // Ecosystem Service Helper
+    function openServiceWA(serviceName) {
+      showToast(`Menghubungkan ke mitra ${serviceName} via WhatsApp...`, 'info');
+    }
+
+    function trackWhatsAppClick(farmName) {
+      showToast(`Membuka chat WhatsApp dengan ${farmName}...`, 'success');
+    }
+
+    // =========================================================================
+    // 7. CUSTOM TOAST NOTIFICATION SYSTEM (NO alert() USED)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-brand-900 border-emerald-500' : 'bg-slate-900 border-slate-700';
+      const icon = type === 'success' ? '✅' : 'ℹ️';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl text-white text-xs sm:text-sm font-medium shadow-xl border ${bgClass} transition-all duration-300 translate-y-2 opacity-0 max-w-sm`;
+      toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Close modals when clicking outside
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+      if (e.target.id === 'post-ad-modal') closePostAdModal();
+      if (e.target.id === 'login-modal') closeLoginModal();
+    });
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSpeciesCounts();
+      renderFeaturedSection();
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
